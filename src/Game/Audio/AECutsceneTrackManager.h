@@ -1,4 +1,4 @@
-// Partial: from the DWARF; declarations are added as decompiled units need them.
+
 #pragma once
 
 #include "../Core/dma.h"
@@ -40,26 +40,59 @@ class CAECutsceneTrackManager
     Bool8 m_bManuallyPauseTrack;
     int m_nHardwareClientHandle;
     int m_nCutsceneStatus;
+
     tCutsceneSettings m_RequestedSettings;
     tCutsceneSettings m_ActiveSettings;
+
 public:
-    CAECutsceneTrackManager() { m_nHardwareClientHandle = -1; }
+    CAECutsceneTrackManager()
+    {
+        m_bStartCutscenePlayback = false;
+        m_bManuallyPauseTrack = false;
+        m_nHardwareClientHandle = -1;
+        m_nCutsceneStatus = CUTSCENE_STOPPED;
+
+        m_RequestedSettings.TrackID = 0;
+        m_RequestedSettings.PlayingTrackID = 0;
+        m_RequestedSettings.PlayTime = 0;
+        m_RequestedSettings.TrackLengthMs = 0;
+        m_RequestedSettings.TrackFlags = 0;
+
+        m_ActiveSettings.TrackID = 0;
+        m_ActiveSettings.PlayingTrackID = 0;
+        m_ActiveSettings.PlayTime = 0;
+        m_ActiveSettings.TrackLengthMs = 0;
+        m_ActiveSettings.TrackFlags = 0;
+    }
+
     ~CAECutsceneTrackManager() {}
+
     Bool8 Initialise(int HardwareClientHandle);
     void Service(int TrackPlayTime);
-    void PreloadCutsceneTrack(Int16 TrackID, Bool8 bWaitForPreload);
+
+    void PreloadCutsceneTrack(
+        Int16 TrackID,
+        Bool8 bWaitForPreload
+    );
+
     void PlayPreloadedCutsceneTrack();
     void StopCutsceneTrack();
-    void ForceStop();  // the port's timeout in CAudioEngine's waits: report stopped at once
+    void ForceStop();
+
     Bool8 IsCutsceneTrackActive();
     Int8 GetCutsceneTrackStatus();
-    void PreloadBeatTrack(Int16 TrackID, Bool8 bWaitForPreload);
+
+    void PreloadBeatTrack(
+        Int16 TrackID,
+        Bool8 bWaitForPreload
+    );
+
     void PauseTrack(Bool8 On);
+
 private:
     void StartTrackPlayback();
     void CheckForPause();
 };
 
-// defined in AECutsceneTrackManager.cpp
 extern Int16 gBeatTrackLookup[14];
 extern CAECutsceneTrackManager AECutsceneTrackManager;
