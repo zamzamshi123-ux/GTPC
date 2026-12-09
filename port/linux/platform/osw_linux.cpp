@@ -1922,6 +1922,10 @@ extern "C" void __stack_chk_fail(void)
 }
 #endif
 
+#if defined(GTA_CLEO)
+extern "C" void PortCleoInitialise(void);
+#endif
+
 #if defined(__ANDROID__)
 // SDL2's Android activity calls SDL_main, which calls this (port/android/app/src/main/cpp/main.c)
 extern "C" int gtasa_main(int argc, char **argv)
@@ -1958,7 +1962,6 @@ int main(int argc, char **argv)
     // the game opens anything
     PortAsiLoaderInitialise();
 #if defined(GTA_CLEO)
-    extern "C" void PortCleoInitialise(void);
     PortCleoInitialise();
 #endif
 
