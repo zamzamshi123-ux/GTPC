@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="thirdparty">
+      <UniqueIdentifier>{1741499D-CF2F-5B26-B48F-CE20A357E379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libvorbis-1.3.7">
+      <UniqueIdentifier>{7A1010BC-2110-581A-AE29-AB7933A99513}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libvorbis-1.3.7\include">
+      <UniqueIdentifier>{29A65F2E-E7B0-5C36-BB4C-7B81773EF153}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libvorbis-1.3.7\include\vorbis">
+      <UniqueIdentifier>{734EBCAA-AB33-5CCE-B47D-F8CB26A7A9E8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libvorbis-1.3.7\lib">
+      <UniqueIdentifier>{0983220E-9993-5A4C-9D3A-C3702B507F7A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\analysis.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\bitrate.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\block.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\codebook.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\envelope.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\floor0.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\floor1.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\info.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\lookup.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\lpc.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\lsp.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\mapping0.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\mdct.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\psy.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\registry.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\res0.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\sharedbook.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\smallft.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\synthesis.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\vorbisfile.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\window.c">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\include\vorbis\codec.h">
+      <Filter>thirdparty\libvorbis-1.3.7\include\vorbis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\include\vorbis\vorbisfile.h">
+      <Filter>thirdparty\libvorbis-1.3.7\include\vorbis</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\backends.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\bitrate.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\codebook.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\codec_internal.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\envelope.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\highlevel.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lookup.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lookup_data.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lpc.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lsp.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\masking.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\mdct.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\misc.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\os.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\psy.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\registry.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\scales.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\smallft.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\window.h">
+      <Filter>thirdparty\libvorbis-1.3.7\lib</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Normal|Win32">
+      <Configuration>Normal</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|x64">
+      <Configuration>Normal</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F4FF70D5-D206-5DBB-A115-80AC4C97309B}</ProjectGuid>
+    <RootNamespace>libvorbis</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\libvorbis\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\libvorbis\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\lib;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;GTASA_PORT_AUDIO_OPENAL;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\lib;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WINDOWS;NOASM;RWINT32FROMFLOAT;GTASA_PORT_AUDIO_OPENAL;GTASA_PORT_USERTRACKS_FFMPEG;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\analysis.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\bitrate.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\block.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\codebook.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\envelope.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\floor0.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\floor1.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\info.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\lookup.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\lpc.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\lsp.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\mapping0.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\mdct.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\psy.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\registry.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\res0.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\sharedbook.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\smallft.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\synthesis.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\vorbisfile.c" />
+    <ClCompile Include="..\..\thirdparty\libvorbis-1.3.7\lib\window.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\include\vorbis\codec.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\include\vorbis\vorbisfile.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\backends.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\bitrate.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\codebook.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\codec_internal.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\envelope.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\highlevel.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lookup.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lookup_data.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lpc.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\lsp.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\masking.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\mdct.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\misc.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\os.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\psy.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\registry.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\scales.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\smallft.h" />
+    <ClInclude Include="..\..\thirdparty\libvorbis-1.3.7\lib\window.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{1B6D65CF-10A3-5F26-9371-293696388EE7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare">
+      <UniqueIdentifier>{79B4C335-A757-58B3-AF5A-4DA4EA5AF9B5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\driver">
+      <UniqueIdentifier>{9E91105D-07EA-5045-8612-5C9044F46EBB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\driver\common">
+      <UniqueIdentifier>{730144CE-9779-5EBA-B46E-3809AE70CD60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\driver\d3d9">
+      <UniqueIdentifier>{B6F793D2-8645-57B2-99F6-34ED88C4876D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin">
+      <UniqueIdentifier>{E6DFA3E4-E359-54AB-9E6F-7160F399B0D2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\anisot">
+      <UniqueIdentifier>{3CD5F469-7DC7-5985-8BFC-B3835E724CEE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\hanim">
+      <UniqueIdentifier>{32523398-DDCE-5A4C-8D82-F1523B03E6D8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\matfx">
+      <UniqueIdentifier>{32656354-C7C9-552C-9D53-AE95263CEF8A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\matfx\d3d9">
+      <UniqueIdentifier>{91365E72-8BC8-52BF-88F3-0979ACFBC166}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\skin2">
+      <UniqueIdentifier>{B2615ACB-71BE-5BC6-8734-12BFDE087B34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\skin2\d3d9">
+      <UniqueIdentifier>{ECF1993A-A073-558D-BDBB-F1F16E2D5201}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\plugin\uvanim">
+      <UniqueIdentifier>{1F8F9F46-56C0-5839-A450-0F51752792C1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src">
+      <UniqueIdentifier>{AAB4E9DE-1D8A-5799-A83F-98FA2C1817DC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src\os">
+      <UniqueIdentifier>{F9E566FB-7AE7-5CBF-BB4F-25E4AAF7C450}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src\os\win">
+      <UniqueIdentifier>{9C744B0A-9C48-52E8-BEBF-4D015079DF0C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src\pipe">
+      <UniqueIdentifier>{4F2734BE-B6D7-543D-A002-5B7AC49151A6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src\pipe\p2">
+      <UniqueIdentifier>{D4800169-A61F-52C1-9227-CF17A324F1D5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src\pipe\p2\d3d9">
+      <UniqueIdentifier>{ACCF96C0-404B-5ECB-BBC0-14A89838AB9B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\src\plcore">
+      <UniqueIdentifier>{95500997-61C8-51F9-A168-855685650D1B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool">
+      <UniqueIdentifier>{4B4CF3BD-3F6D-5151-94AE-97A1338DD7D1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool\anim">
+      <UniqueIdentifier>{54DDEFFE-629D-5D69-AE04-B8D9D2223BAE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool\bmp">
+      <UniqueIdentifier>{02FCC7F6-EC13-5617-B109-D6D0A389814D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool\dict">
+      <UniqueIdentifier>{82499173-168C-54CE-8EFF-7735F9F1ED01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool\png">
+      <UniqueIdentifier>{C740A771-576E-5565-B658-A636C53387A3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool\quat">
+      <UniqueIdentifier>{42193DCF-9DF9-5A52-A9CB-E2C1870C1EF9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\tool\slerp">
+      <UniqueIdentifier>{1AB41354-63C0-5A9B-B073-5ED7A5C04AA7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\world">
+      <UniqueIdentifier>{8FC78442-E41A-5C1E-93D5-E69705A6E53B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\world\pipe">
+      <UniqueIdentifier>{7792E2C9-FF2F-544F-8BD6-482106704538}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\world\pipe\p2">
+      <UniqueIdentifier>{E8796B55-F5B1-5788-9DF1-0A2D545DB6E2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\RenderWare\world\pipe\p2\mbr">
+      <UniqueIdentifier>{8964EA2A-F511-54FE-9F6C-D9EEEB01A0C3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\RenderWare\driver\common\cpuext.c">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\common\palquant.c">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\common\ssematml.c">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d92drend.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9convrt.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9device.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9dxttex.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\D3D9lights.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\D3D9pipe.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9rendst.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9usage.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexbuffer.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexdeclaration.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexshader.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexshaderutils.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9WorldSectorAllInOne.c">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\anisot\rpanisot.c">
+      <Filter>src\RenderWare\plugin\anisot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\hanim\rphanim.c">
+      <Filter>src\RenderWare\plugin\hanim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\hanim\stdkey.c">
+      <Filter>src\RenderWare\plugin\hanim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.c">
+      <Filter>src\RenderWare\plugin\matfx\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\matfx\rpmatfx.c">
+      <Filter>src\RenderWare\plugin\matfx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\bsplit.c">
+      <Filter>src\RenderWare\plugin\skin2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9generic.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9instance.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9plain.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\ssematbl.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\x86matbl.c">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\rpskin.c">
+      <Filter>src\RenderWare\plugin\skin2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\linear.c">
+      <Filter>src\RenderWare\plugin\uvanim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\param.c">
+      <Filter>src\RenderWare\plugin\uvanim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\rpuvanim.c">
+      <Filter>src\RenderWare\plugin\uvanim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\stdkey.c">
+      <Filter>src\RenderWare\plugin\uvanim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\babbox.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\babincam.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\babinfrm.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\babintex.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\bacamera.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\badevice.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\baframe.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\baimage.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\baimras.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\baraster.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\baresamp.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\basync.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\batextur.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\batypehf.c">
+      <Filter>src\RenderWare\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\os\win\osintf.c">
+      <Filter>src\RenderWare\src\os\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\baim3d.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\bapipe.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\d3d9\im3dpipe.c">
+      <Filter>src\RenderWare\src\pipe\p2\d3d9</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2altmdl.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2core.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2define.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2dep.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2heap.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2renderstate.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2resort.c">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\babinary.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bacolor.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\baerr.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bafsys.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\balist.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bamatrix.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bamemory.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\baresour.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bastream.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\batkbin.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\batkreg.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bavector.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\resmem.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\rwgrp.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\rwstring.c">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\tool\anim\rtanim.c">
+      <Filter>src\RenderWare\tool\anim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\tool\bmp\rtbmp.c">
+      <Filter>src\RenderWare\tool\bmp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\tool\dict\rtdict.c">
+      <Filter>src\RenderWare\tool\dict</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\tool\png\rtpng.c">
+      <Filter>src\RenderWare\tool\png</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\tool\quat\rtquat.c">
+      <Filter>src\RenderWare\tool\quat</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\tool\slerp\rtslerp.c">
+      <Filter>src\RenderWare\tool\slerp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\babinwor.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\baclump.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\bageomet.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\balight.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\bamateri.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\bamatlst.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\bamesh.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\bameshop.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\basector.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\baworld.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\baworobj.c">
+      <Filter>src\RenderWare\world</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\pipe\p2\bapipew.c">
+      <Filter>src\RenderWare\world\pipe\p2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\pipe\p2\mbr\native.c">
+      <Filter>src\RenderWare\world\pipe\p2\mbr</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\world\pipe\p2\mbr\wrldpipe.c">
+      <Filter>src\RenderWare\world\pipe\p2\mbr</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\baprocfp.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\barwtyp.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\cpuext.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\portcpu.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\ssematml.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\x86matml.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\x86matvc.h">
+      <Filter>src\RenderWare\driver\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d92drend.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9convrt.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9device.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\D3D9lights.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\D3D9pipe.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9raster.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9rendst.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9texdic.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9usage.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexbuffer.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexshader.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.h">
+      <Filter>src\RenderWare\driver\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.h">
+      <Filter>src\RenderWare\plugin\matfx\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\matfx\effectPipes.h">
+      <Filter>src\RenderWare\plugin\matfx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\matfx\matfx.h">
+      <Filter>src\RenderWare\plugin\matfx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\bsplit.h">
+      <Filter>src\RenderWare\plugin\skin2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\rpplugin.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9generic.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9instance.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9plain.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\ssematbl.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\x86matbl.h">
+      <Filter>src\RenderWare\plugin\skin2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\skin.h">
+      <Filter>src\RenderWare\plugin\skin2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\bacamera.h">
+      <Filter>src\RenderWare\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\baframe.h">
+      <Filter>src\RenderWare\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\baimage.h">
+      <Filter>src\RenderWare\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\baraster.h">
+      <Filter>src\RenderWare\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\batextur.h">
+      <Filter>src\RenderWare\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\os\win\osintf.h">
+      <Filter>src\RenderWare\src\os\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\baim3d.h">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\bapipe.h">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\d3d9\im3dpipe.h">
+      <Filter>src\RenderWare\src\pipe\p2\d3d9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\p2core.h">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\p2define.h">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\p2resort.h">
+      <Filter>src\RenderWare\src\pipe\p2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\babinary.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bacolor.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\badevice.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\baerr.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bafsys.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bamatrix.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bamemory.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\baresour.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bastream.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\batkreg.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bavector.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\resmem.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\rwgrp.h">
+      <Filter>src\RenderWare\src\plcore</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\anim\rpplugin.h">
+      <Filter>src\RenderWare\tool\anim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\anim\rtanim.h">
+      <Filter>src\RenderWare\tool\anim</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\bmp\rpplugin.h">
+      <Filter>src\RenderWare\tool\bmp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\dict\rpplugin.h">
+      <Filter>src\RenderWare\tool\dict</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\png\rpplugin.h">
+      <Filter>src\RenderWare\tool\png</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\quat\rpplugin.h">
+      <Filter>src\RenderWare\tool\quat</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\tool\slerp\rpplugin.h">
+      <Filter>src\RenderWare\tool\slerp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\babinwor.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\baclump.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\bageomet.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\balight.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\bamateri.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\basector.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\baworobj.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\bapipew.h">
+      <Filter>src\RenderWare\world\pipe\p2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\mbr\native.h">
+      <Filter>src\RenderWare\world\pipe\p2\mbr</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\mbr\rpplugin.h">
+      <Filter>src\RenderWare\world\pipe\p2\mbr</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\mbr\wrldpipe.h">
+      <Filter>src\RenderWare\world\pipe\p2\mbr</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\RenderWare\world\rpplugin.h">
+      <Filter>src\RenderWare\world</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

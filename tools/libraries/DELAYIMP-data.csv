@@ -1,0 +1,4 @@
+address,label,member,section,symbol,size,fill
+c9abe0,unk_c9abe0,release/delayhlp.obj,2,___puiHead,4,00
+c9abe4,unk_c9abe4,release/delayhk1.obj,2,___pfnDliFailureHook2,4,00
+c9abe8,unk_c9abe8,release/delayhk2.obj,2,___pfnDliNotifyHook2,4,00

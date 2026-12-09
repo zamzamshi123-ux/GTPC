@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtasa", "gtasa.vcxproj", "{10DFD513-722C-5526-8BE0-30FE99D88990}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "renderware", "renderware.vcxproj", "{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib", "zlib.vcxproj", "{711C4ACF-2BE4-58F1-A996-365C6963D2E4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libpng", "libpng.vcxproj", "{5168EB05-31C1-5424-B423-E844CE228361}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libogg", "libogg.vcxproj", "{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libvorbis", "libvorbis.vcxproj", "{F4FF70D5-D206-5DBB-A115-80AC4C97309B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libjpeg", "libjpeg.vcxproj", "{EA783AD6-D4F1-5636-8CF7-5270540A6600}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Matching|Win32 = Matching|Win32
+		Normal|Win32 = Normal|Win32
+		Normal|x64 = Normal|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{10DFD513-722C-5526-8BE0-30FE99D88990}.Matching|Win32.ActiveCfg = Matching|Win32
+		{10DFD513-722C-5526-8BE0-30FE99D88990}.Matching|Win32.Build.0 = Matching|Win32
+		{10DFD513-722C-5526-8BE0-30FE99D88990}.Normal|Win32.ActiveCfg = Normal|Win32
+		{10DFD513-722C-5526-8BE0-30FE99D88990}.Normal|Win32.Build.0 = Normal|Win32
+		{10DFD513-722C-5526-8BE0-30FE99D88990}.Normal|x64.ActiveCfg = Normal|x64
+		{10DFD513-722C-5526-8BE0-30FE99D88990}.Normal|x64.Build.0 = Normal|x64
+		{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}.Matching|Win32.ActiveCfg = Normal|Win32
+		{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}.Normal|Win32.ActiveCfg = Normal|Win32
+		{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}.Normal|Win32.Build.0 = Normal|Win32
+		{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}.Normal|x64.ActiveCfg = Normal|x64
+		{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}.Normal|x64.Build.0 = Normal|x64
+		{711C4ACF-2BE4-58F1-A996-365C6963D2E4}.Matching|Win32.ActiveCfg = Normal|Win32
+		{711C4ACF-2BE4-58F1-A996-365C6963D2E4}.Normal|Win32.ActiveCfg = Normal|Win32
+		{711C4ACF-2BE4-58F1-A996-365C6963D2E4}.Normal|Win32.Build.0 = Normal|Win32
+		{711C4ACF-2BE4-58F1-A996-365C6963D2E4}.Normal|x64.ActiveCfg = Normal|x64
+		{711C4ACF-2BE4-58F1-A996-365C6963D2E4}.Normal|x64.Build.0 = Normal|x64
+		{5168EB05-31C1-5424-B423-E844CE228361}.Matching|Win32.ActiveCfg = Normal|Win32
+		{5168EB05-31C1-5424-B423-E844CE228361}.Normal|Win32.ActiveCfg = Normal|Win32
+		{5168EB05-31C1-5424-B423-E844CE228361}.Normal|Win32.Build.0 = Normal|Win32
+		{5168EB05-31C1-5424-B423-E844CE228361}.Normal|x64.ActiveCfg = Normal|x64
+		{5168EB05-31C1-5424-B423-E844CE228361}.Normal|x64.Build.0 = Normal|x64
+		{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}.Matching|Win32.ActiveCfg = Normal|Win32
+		{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}.Normal|Win32.ActiveCfg = Normal|Win32
+		{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}.Normal|Win32.Build.0 = Normal|Win32
+		{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}.Normal|x64.ActiveCfg = Normal|x64
+		{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}.Normal|x64.Build.0 = Normal|x64
+		{F4FF70D5-D206-5DBB-A115-80AC4C97309B}.Matching|Win32.ActiveCfg = Normal|Win32
+		{F4FF70D5-D206-5DBB-A115-80AC4C97309B}.Normal|Win32.ActiveCfg = Normal|Win32
+		{F4FF70D5-D206-5DBB-A115-80AC4C97309B}.Normal|Win32.Build.0 = Normal|Win32
+		{F4FF70D5-D206-5DBB-A115-80AC4C97309B}.Normal|x64.ActiveCfg = Normal|x64
+		{F4FF70D5-D206-5DBB-A115-80AC4C97309B}.Normal|x64.Build.0 = Normal|x64
+		{EA783AD6-D4F1-5636-8CF7-5270540A6600}.Matching|Win32.ActiveCfg = Normal|Win32
+		{EA783AD6-D4F1-5636-8CF7-5270540A6600}.Normal|Win32.ActiveCfg = Normal|Win32
+		{EA783AD6-D4F1-5636-8CF7-5270540A6600}.Normal|Win32.Build.0 = Normal|Win32
+		{EA783AD6-D4F1-5636-8CF7-5270540A6600}.Normal|x64.ActiveCfg = Normal|x64
+		{EA783AD6-D4F1-5636-8CF7-5270540A6600}.Normal|x64.Build.0 = Normal|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

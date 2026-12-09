@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="thirdparty">
+      <UniqueIdentifier>{1741499D-CF2F-5B26-B48F-CE20A357E379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libogg-1.3.6">
+      <UniqueIdentifier>{3D027DB8-6006-5EAC-B4FA-55E46E4118BA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libogg-1.3.6\include">
+      <UniqueIdentifier>{FFA2A90F-DB2F-51EA-BDA0-D9028CB112AD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libogg-1.3.6\include\ogg">
+      <UniqueIdentifier>{598EAB06-98E8-51D1-8900-C89D28941133}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\libogg-1.3.6\src">
+      <UniqueIdentifier>{483E4BB8-9AF6-5EF3-A253-A6BA1C501F85}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\thirdparty\libogg-1.3.6\src\bitwise.c">
+      <Filter>thirdparty\libogg-1.3.6\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\libogg-1.3.6\src\framing.c">
+      <Filter>thirdparty\libogg-1.3.6\src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\thirdparty\libogg-1.3.6\include\ogg\ogg.h">
+      <Filter>thirdparty\libogg-1.3.6\include\ogg</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libogg-1.3.6\include\ogg\os_types.h">
+      <Filter>thirdparty\libogg-1.3.6\include\ogg</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\libogg-1.3.6\src\crctable.h">
+      <Filter>thirdparty\libogg-1.3.6\src</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

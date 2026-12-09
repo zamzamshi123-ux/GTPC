@@ -1,0 +1,5 @@
+address,label,member,section,symbol,size,fill
+885660,,obj\i386\dilib5.obj,3,_DiGenreDeviceOrder,492,00
+88584c,DIMouseDataFormat,obj\i386\dilib5.obj,3,_c_dfDIMouse2,28,00
+885868,,obj\i386\dilib4.obj,3,_DiGenreDeviceOrder,492,00
+885a54,_c_dfDIJoystick2,obj\i386\dilib4.obj,3,_c_dfDIJoystick2,28,00

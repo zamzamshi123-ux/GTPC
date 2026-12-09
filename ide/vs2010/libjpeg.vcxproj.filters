@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="thirdparty">
+      <UniqueIdentifier>{1741499D-CF2F-5B26-B48F-CE20A357E379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\prepared">
+      <UniqueIdentifier>{17282723-8BD8-5F9F-AF2D-9A919083CB6B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\prepared\jpeg-6b">
+      <UniqueIdentifier>{C8675AF9-AD12-536A-B6F8-84F2C90AD578}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcapimin.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcapistd.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jccoefct.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jccolor.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcdctmgr.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jchuff.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcinit.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcmainct.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcmarker.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcmaster.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcomapi.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcparam.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcprepct.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcsample.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jctrans.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdapimin.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdapistd.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdatadst.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdatasrc.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdcoefct.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdcolor.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jddctmgr.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdhuff.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdinput.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdmainct.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdmarker.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdmaster.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdpostct.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdsample.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdtrans.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jerror.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jfdctflt.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jidctflt.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jmemmgr.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jmemnobs.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jutils.c">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jchuff.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jconfig.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jdct.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jdhuff.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jerror.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jinclude.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jmemsys.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jmorecfg.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jpegint.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jpeglib.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jversion.h">
+      <Filter>thirdparty\prepared\jpeg-6b</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

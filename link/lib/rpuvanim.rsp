@@ -1,0 +1,7 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rpuvanim.lib
+"..\src\src_RenderWare_plugin_uvanim_stdkey.obj"
+"..\src\src_RenderWare_plugin_uvanim_linear.obj"
+"..\src\src_RenderWare_plugin_uvanim_param.obj"
+"..\src\src_RenderWare_plugin_uvanim_rpuvanim.obj"

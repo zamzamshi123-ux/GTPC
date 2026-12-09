@@ -1,0 +1,204 @@
+# The macOS port's build (docs/macos-port.md#ci, #4664), on GitHub-hosted macOS runners: gtasa-pc.app for arm64
+# (macos-15) and x86_64 (macos-15-intel), each with Homebrew's libraries bundled in, then the universal .app made of
+# the two. Each .app gets a start with no game files: with Homebrew's folder moved away (so only what's bundled can
+# load), it must get to the data-folder check and exit with its message, not crash.
+#
+# Separate from verify.yml, whose `gates` stays the one required check: this runs on pull requests that touch the
+# port or src/, and by hand. It needs no secrets, and no game files: the SDK headers the port compiles against (RenderWare,
+# EAX, DirectX) come from the public toolchain zip (as in .github/actions/toolchain), checked against
+# tools/deps-zip.sha256.
+name: macos-port
+
+on:
+  # on pull requests touching the port or the code it compiles, again since macOS work resumed (user, 2026-12-04;
+  # #4664): GitHub's macOS runners are free now the repository is public
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'port/**'
+      - 'src/**'
+      - 'thirdparty/**'
+      - '.github/workflows/macos-port.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-port-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ANALYTICS: 1
+
+jobs:
+  build:
+    name: build (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x86_64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # the approved libraries (#4658): SDL2, OpenAL Soft, FFmpeg, libvorbis/libogg; and the Metal renderer's shader
+      # tools (#4680): shaderc (GLSL to SPIR-V) and SPIRV-Cross (SPIR-V to MSL)
+      - name: Homebrew's libraries
+        run: |
+          brew install sdl2 openal-soft ffmpeg libvorbis libogg pkgconf shaderc spirv-cross
+          brew list --versions sdl2 sdl2-compat sdl3 openal-soft ffmpeg libvorbis libogg pkgconf shaderc spirv-cross || true
+          sw_vers; uname -m; cmake --version | head -1; clang --version | head -1
+
+      - name: Restore the toolchain zip
+        id: zip
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/gtasa-deps/gtasa-buildtools.zip
+          key: gtasa-buildtools-${{ hashFiles('tools/deps-zip.sha256') }}
+
+      # only the SDK headers the port's units include are taken out of it: RenderWare's, EAX 4.0's eax.h (the audio
+      # device units) and the DirectX SDK's
+      - name: The SDK headers
+        run: |
+          zip=~/gtasa-deps/gtasa-buildtools.zip
+          mkdir -p ~/gtasa-deps
+          if [ ! -f "$zip" ]; then
+            curl -fsSL --retry 5 --retry-all-errors --retry-max-time 300 -o "$zip" "https://gtasa.alma.mu/gtasa-buildtools.zip?v=$(cut -c1-64 tools/deps-zip.sha256)"
+          fi
+          if ! echo "$(cat tools/deps-zip.sha256)  $zip" | shasum -a 256 --check --status; then
+            echo "::error::gtasa-buildtools.zip doesn't match tools/deps-zip.sha256 (sha256 $(shasum -a 256 "$zip" | cut -d' ' -f1))"
+            exit 1
+          fi
+          unzip -qo "$zip" 'deps/rw36/RW36/Graphics/rwsdk/*' 'deps/eax40/include/*' 'deps/dx90bsdk/sdk/Include/*'
+          ls deps/rw36/RW36/Graphics/rwsdk/include/d3d9/rwcore.h
+
+      - name: Configure
+        run: cmake -S port/linux -B build/macos -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }}
+
+      - name: Build
+        timeout-minutes: 60
+        run: cmake --build build/macos -j "$(sysctl -n hw.ncpu)" -- -k 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -vE '^\[ *[0-9]+%\] Building' ; test "${PIPESTATUS[0]}" = 0
+
+      - name: The .app
+        run: |
+          app=build/macos/gtasa-pc.app
+          find "$app" -maxdepth 3 | sort
+          plutil -p "$app/Contents/Info.plist"
+          lipo -info "$app/Contents/MacOS/gtasa-pc"
+          otool -L "$app/Contents/MacOS/gtasa-pc"
+          for f in "$app"/Contents/Frameworks/*; do echo "== $f"; otool -L "$f" | tail -n +2; done
+          codesign --verify --deep --strict --verbose=2 "$app"
+
+      # the Metal renderer on the runner's GPU (#4680): the window's Metal layer, a cleared and presented frame, a
+      # cleared texture read back (render_check_metal.mm), then full screen and an 800x600 window with their sizes
+      # checked (GTASA_PORT_RENDER_CHECK_MODES); no game files needed. Exit status 2 is a runner with no Metal device:
+      # skipped with a notice, not failed
+      - name: Metal render check
+        timeout-minutes: 5
+        run: |
+          mkdir -p "$RUNNER_TEMP/rc-user"
+          status=0
+          GTASA_USER_DIR="$RUNNER_TEMP/rc-user" GTASA_PORT_RENDER_CHECK=1 GTASA_PORT_RENDER_CHECK_MODES=1 \
+            GTASA_PORT_NO_MESSAGE_BOX=1 build/macos/gtasa-pc.app/Contents/MacOS/gtasa-pc || status=$?
+          if [ "$status" = 2 ]; then
+            echo "::notice::no Metal device on this runner (${{ matrix.runner }}): the Metal render check was skipped"
+            exit 0
+          fi
+          exit "$status"
+
+      # with Homebrew's libraries there, and the libraries dyld loads listed: what the next step's start should do
+      - name: A start with no game files, Homebrew there
+        timeout-minutes: 10
+        run: GTASA_START_ENV=DYLD_PRINT_LIBRARIES=1 /bin/bash port/macos/tools/start-check.sh "$PWD/build/macos/gtasa-pc.app"
+
+      - name: A start with no game files
+        timeout-minutes: 10
+        run: |
+          app="$PWD/build/macos/gtasa-pc.app"
+          cellar=$(brew --cellar)
+          # Homebrew's packages out of the way (every library of theirs is in the Cellar), so that only the bundled
+          # libraries can load
+          sudo mv "$cellar" "$cellar.away"
+          trap 'sudo mv "$cellar.away" "$cellar"' EXIT
+          /bin/bash port/macos/tools/start-check.sh "$app"
+
+      - name: Upload the .app
+        run: ditto -c -k --keepParent build/macos/gtasa-pc.app "$RUNNER_TEMP/gtasa-pc-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gtasa-pc-${{ matrix.arch }}
+          path: ${{ runner.temp }}/gtasa-pc-${{ matrix.arch }}.zip
+          retention-days: 7
+
+  universal:
+    name: universal
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/apps
+      - name: Join the two
+        run: |
+          cd "$RUNNER_TEMP/apps"
+          mkdir arm64 x86_64
+          ditto -x -k gtasa-pc-arm64/gtasa-pc-arm64.zip arm64
+          ditto -x -k gtasa-pc-x86_64/gtasa-pc-x86_64.zip x86_64
+          python3 "$GITHUB_WORKSPACE/port/macos/tools/make-universal.py" arm64/gtasa-pc.app x86_64/gtasa-pc.app gtasa-pc.app
+          lipo -info gtasa-pc.app/Contents/MacOS/gtasa-pc
+          codesign --verify --deep --strict --verbose=2 gtasa-pc.app
+      - name: A start with no game files (arm64, and x86_64 under Rosetta if it's there)
+        timeout-minutes: 10
+        run: |
+          /bin/bash port/macos/tools/start-check.sh "$RUNNER_TEMP/apps/gtasa-pc.app"
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            GTASA_START_ARCH=x86_64 /bin/bash port/macos/tools/start-check.sh "$RUNNER_TEMP/apps/gtasa-pc.app"
+          else
+            echo "no Rosetta on this runner: the x86_64 slice was started on its own runner"
+          fi
+      # the Metal render check of both slices: arm64, and x86_64 under Rosetta (Metal through Rosetta's translation)
+      - name: Metal render check (arm64, and x86_64 under Rosetta if it's there)
+        timeout-minutes: 5
+        run: |
+          mkdir -p "$RUNNER_TEMP/rc-user"
+          check() {
+            status=0
+            GTASA_USER_DIR="$RUNNER_TEMP/rc-user" GTASA_PORT_RENDER_CHECK=1 GTASA_PORT_NO_MESSAGE_BOX=1 \
+              "$@" "$RUNNER_TEMP/apps/gtasa-pc.app/Contents/MacOS/gtasa-pc" || status=$?
+            if [ "$status" = 2 ]; then
+              echo "::notice::no Metal device on this runner: the Metal render check was skipped"
+              status=0
+            fi
+            return "$status"
+          }
+          check arch -arm64
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            check arch -x86_64
+          else
+            echo "no Rosetta on this runner: the x86_64 slice was checked on its own runner"
+          fi
+      - name: Upload the universal .app
+        run: ditto -c -k --keepParent "$RUNNER_TEMP/apps/gtasa-pc.app" "$RUNNER_TEMP/gtasa-pc-universal.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gtasa-pc-universal
+          path: ${{ runner.temp }}/gtasa-pc-universal.zip
+          retention-days: 7

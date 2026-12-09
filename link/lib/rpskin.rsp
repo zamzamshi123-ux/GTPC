@@ -1,0 +1,12 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rpskin.lib
+"..\src\src_RenderWare_plugin_skin2_bsplit.obj"
+"..\src\src_RenderWare_plugin_skin2_rpskin.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_skind3d9.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_skind3d9generic.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_skind3d9instance.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_skind3d9pipesshared.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_ssematbl.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_x86matbl.obj"
+"..\src\src_RenderWare_plugin_skin2_d3d9_skind3d9plain.obj"

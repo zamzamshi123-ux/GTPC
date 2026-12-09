@@ -1,0 +1,5 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rphanim.lib
+"..\src\src_RenderWare_plugin_hanim_stdkey.obj"
+"..\src\src_RenderWare_plugin_hanim_rphanim.obj"

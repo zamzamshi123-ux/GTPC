@@ -1,0 +1,65 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtasa", "gtasa.vcxproj", "{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "renderware", "renderware.vcxproj", "{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib", "zlib.vcxproj", "{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libpng", "libpng.vcxproj", "{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libogg", "libogg.vcxproj", "{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libvorbis", "libvorbis.vcxproj", "{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libjpeg", "libjpeg.vcxproj", "{42A30B68-6DE2-57B9-91CB-837E89364569}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Matching|Win32 = Matching|Win32
+		Normal|Win32 = Normal|Win32
+		Normal|x64 = Normal|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}.Matching|Win32.ActiveCfg = Matching|Win32
+		{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}.Matching|Win32.Build.0 = Matching|Win32
+		{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}.Normal|Win32.ActiveCfg = Normal|Win32
+		{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}.Normal|Win32.Build.0 = Normal|Win32
+		{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}.Normal|x64.ActiveCfg = Normal|x64
+		{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}.Normal|x64.Build.0 = Normal|x64
+		{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}.Matching|Win32.ActiveCfg = Normal|Win32
+		{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}.Normal|Win32.ActiveCfg = Normal|Win32
+		{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}.Normal|Win32.Build.0 = Normal|Win32
+		{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}.Normal|x64.ActiveCfg = Normal|x64
+		{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}.Normal|x64.Build.0 = Normal|x64
+		{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}.Matching|Win32.ActiveCfg = Normal|Win32
+		{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}.Normal|Win32.ActiveCfg = Normal|Win32
+		{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}.Normal|Win32.Build.0 = Normal|Win32
+		{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}.Normal|x64.ActiveCfg = Normal|x64
+		{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}.Normal|x64.Build.0 = Normal|x64
+		{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}.Matching|Win32.ActiveCfg = Normal|Win32
+		{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}.Normal|Win32.ActiveCfg = Normal|Win32
+		{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}.Normal|Win32.Build.0 = Normal|Win32
+		{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}.Normal|x64.ActiveCfg = Normal|x64
+		{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}.Normal|x64.Build.0 = Normal|x64
+		{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}.Matching|Win32.ActiveCfg = Normal|Win32
+		{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}.Normal|Win32.ActiveCfg = Normal|Win32
+		{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}.Normal|Win32.Build.0 = Normal|Win32
+		{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}.Normal|x64.ActiveCfg = Normal|x64
+		{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}.Normal|x64.Build.0 = Normal|x64
+		{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}.Matching|Win32.ActiveCfg = Normal|Win32
+		{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}.Normal|Win32.ActiveCfg = Normal|Win32
+		{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}.Normal|Win32.Build.0 = Normal|Win32
+		{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}.Normal|x64.ActiveCfg = Normal|x64
+		{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}.Normal|x64.Build.0 = Normal|x64
+		{42A30B68-6DE2-57B9-91CB-837E89364569}.Matching|Win32.ActiveCfg = Normal|Win32
+		{42A30B68-6DE2-57B9-91CB-837E89364569}.Normal|Win32.ActiveCfg = Normal|Win32
+		{42A30B68-6DE2-57B9-91CB-837E89364569}.Normal|Win32.Build.0 = Normal|Win32
+		{42A30B68-6DE2-57B9-91CB-837E89364569}.Normal|x64.ActiveCfg = Normal|x64
+		{42A30B68-6DE2-57B9-91CB-837E89364569}.Normal|x64.Build.0 = Normal|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

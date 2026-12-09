@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="8.00"
+	Name="libjpeg"
+	ProjectGUID="{2E58E99B-67BC-565B-8F85-389C09482634}"
+	RootNamespace="libjpeg"
+	Keyword="Win32Proj"
+	>
+	<Platforms>
+		<Platform
+			Name="Win32"
+		/>
+	</Platforms>
+	<ToolFiles>
+	</ToolFiles>
+	<Configurations>
+		<Configuration
+			Name="Matching|Win32"
+			OutputDirectory="$(ProjectDir)..\..\build"
+			IntermediateDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(ConfigurationName)\libjpeg"
+			ConfigurationType="10"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+				Description="the folders of its outputs"
+				CommandLine="if not exist &quot;$(ProjectDir)..\..\build\link7\libjpeg&quot; mkdir &quot;$(ProjectDir)..\..\build\link7\libjpeg&quot;"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
+			<Tool
+				Name="VCPostBuildEventTool"
+			/>
+		</Configuration>
+		<Configuration
+			Name="Normal|Win32"
+			OutputDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(PlatformName)"
+			IntermediateDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(PlatformName)\libjpeg"
+			ConfigurationType="4"
+			CharacterSet="0"
+			>
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				AdditionalIncludeDirectories="$(ProjectDir)..\..\thirdparty\prepared\jpeg-6b;$(VCInstallDir)include;$(VCInstallDir)PlatformSDK\include;$(ProjectDir)..\..\port\windows\vc8;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include"
+				IgnoreStandardIncludePath="true"
+				PreprocessorDefinitions="WIN32;_WINDOWS;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE"
+				RuntimeLibrary="0"
+				UsePrecompiledHeader="0"
+				WarningLevel="1"
+				DebugInformationFormat="3"
+				DefaultCharIsUnsigned="true"
+				CompileAs="2"
+			/>
+			<Tool
+				Name="VCLibrarianTool"
+			/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<Filter
+			Name="thirdparty"
+			>
+			<Filter
+				Name="prepared"
+				>
+				<Filter
+					Name="jpeg-6b"
+					>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcapimin.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcapimin.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcapimin.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcapimin.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcapistd.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcapistd.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcapistd.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcapistd.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jccoefct.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jccoefct.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jccoefct.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jccoefct.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jccolor.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jccolor.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jccolor.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jccolor.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcdctmgr.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcdctmgr.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcdctmgr.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcdctmgr.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jchuff.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jchuff.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jchuff.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jchuff.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jchuff.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcinit.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcinit.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcinit.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcinit.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcmainct.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcmainct.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcmainct.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcmainct.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcmarker.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcmarker.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcmarker.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcmarker.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcmaster.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcmaster.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcmaster.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcmaster.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcomapi.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcomapi.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcomapi.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcomapi.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jconfig.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcparam.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcparam.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcparam.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcparam.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcprepct.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcprepct.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcprepct.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcprepct.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jcsample.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jcsample.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jcsample.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jcsample.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jctrans.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jctrans.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jctrans.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jctrans.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdapimin.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdapimin.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdapimin.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdapimin.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdapistd.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdapistd.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdapistd.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdapistd.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdatadst.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdatadst.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdatadst.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdatadst.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdatasrc.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdatasrc.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdatasrc.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdatasrc.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdcoefct.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdcoefct.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdcoefct.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdcoefct.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdcolor.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdcolor.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdcolor.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdcolor.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdct.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jddctmgr.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jddctmgr.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jddctmgr.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jddctmgr.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdhuff.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdhuff.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdhuff.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdhuff.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdhuff.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdinput.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdinput.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdinput.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdinput.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdmainct.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdmainct.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdmainct.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdmainct.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdmarker.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdmarker.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdmarker.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdmarker.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdmaster.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdmaster.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdmaster.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdmaster.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdpostct.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdpostct.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdpostct.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdpostct.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdsample.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdsample.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdsample.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdsample.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jdtrans.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jdtrans.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jdtrans.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jdtrans.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jerror.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jerror.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jerror.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jerror.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jerror.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jfdctflt.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jfdctflt.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jfdctflt.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jfdctflt.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jidctflt.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jidctflt.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jidctflt.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jidctflt.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jinclude.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jmemmgr.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jmemmgr.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jmemmgr.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jmemmgr.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jmemnobs.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jmemnobs.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jmemnobs.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jmemnobs.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jmemsys.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jmorecfg.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jpegint.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jpeglib.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jutils.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="cl 13 jutils.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /J /TP /Fobuild\link7\libjpeg\ thirdparty\prepared\jpeg-6b\jutils.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\link7\libjpeg\jutils.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\thirdparty\prepared\jpeg-6b\jversion.h"
+						>
+					</File>
+				</Filter>
+			</Filter>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

@@ -1,0 +1,14 @@
+library,path,sha256
+qtmlClient,qt6sdk/QT6 SDK (Win)/Interfaces & Libraries/QTDevWin/Libraries/qtmlClient.lib,9662e541e5e1b30b17888427940602dbe237d24c2199f5ca579a7bb294581faa
+libjpeg,thirdparty/jpeg-6b,
+zlib,thirdparty/zlib-1.1.3,
+libpng,thirdparty/libpng-1.0.12,
+d3dx9,dx90bsdk/sdk/Lib/d3dx9.lib,a22ca24c92fd61912f7601f00a049f98a439763370726c724ce617020fa6526d
+LIBCMT,vc7/LIB/LIBCMT.LIB,8815af7b9b6e0e28b77708ede25ab7ecfc4b05e1d8811f092c516cff5ce19d94
+DELAYIMP,vc7/LIB/DELAYIMP.LIB,8f47c80f6b9a3986e031a8992dd412b700267428df3d8809eda3e0344ebe5cd7
+LIBCPMT,vc7/LIB/LIBCPMT.LIB,92d0b6d397e420138046b286a824bc8cc70c90a96f69042139d181b88e2eb4d8
+dinput8,dx90bsdk/sdk/Lib/dinput8.lib,1aefd62d9df8a26aa312817bd98b2fc3340477b238c918fc9edc04f7498a5b34
+dxguid,dx90bsdk/sdk/Lib/dxguid.lib,3500a371e8da50973d9c56cc4d8fdaf296458f128a293e8348590765addcc7ed
+strmiids,dx90bsdk/sdk/Lib/strmiids.lib,11049ebe22f538fd6ca0d6231012c01bf7b867ee181c976fdeba2a666926ae24
+uuid,vc7/PLATFORMSDK/lib/Uuid.Lib,89bc37c453ac94b903478c4901ea41dacb61b3b6c7972dfcfd0e8309abfd526b
+imports,tools/imports.py,

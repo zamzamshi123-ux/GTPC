@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding = "Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.00"
+	Name="securom"
+	ProjectGUID="{2E6BB6CD-A5A3-5024-B65F-C7F06F8FCEF7}"
+	Keyword="Win32Proj">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Matching|Win32"
+			OutputDirectory="..\..\build\ide\vs2002\Matching"
+			IntermediateDirectory="..\..\build\ide\vs2002\Matching\securom"
+			ConfigurationType="1">
+			<Tool
+				Name="VCCLCompilerTool"
+				SuppressStartupBanner="TRUE"
+				Optimization="2"
+				WarningLevel="4"
+				AdditionalIncludeDirectories="..\..\thirdparty\prepared\capstone-5.0.9\include;..\..\thirdparty\prepared\capstone-5.0.9;..\..\deps\vc7\INCLUDE"
+				IgnoreStandardIncludePath="TRUE"
+				RuntimeLibrary="4"
+				DebugInformationFormat="0"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="capstone.lib"
+				OutputFile="$(OutDir)/securom.exe"
+				AdditionalLibraryDirectories="$(OutDir);..\..\deps\vc7\LIB"
+				GenerateDebugInformation="FALSE"
+				SubSystem="1"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"/>
+		</Configuration>
+	</Configurations>
+	<Files>
+		<Filter
+			Name="securom">
+			<File
+				RelativePath="..\..\tools\securom\securom.c">
+			</File>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

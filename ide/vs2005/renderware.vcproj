@@ -1,0 +1,1926 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="8.00"
+	Name="renderware"
+	ProjectGUID="{25ECF772-CDB3-5ED1-B12C-C1AEC7334608}"
+	RootNamespace="renderware"
+	Keyword="Win32Proj"
+	>
+	<Platforms>
+		<Platform
+			Name="Win32"
+		/>
+	</Platforms>
+	<ToolFiles>
+	</ToolFiles>
+	<Configurations>
+		<Configuration
+			Name="Matching|Win32"
+			OutputDirectory="$(ProjectDir)..\..\build"
+			IntermediateDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(ConfigurationName)\renderware"
+			ConfigurationType="10"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+				Description="the folders of its outputs"
+				CommandLine="if not exist &quot;$(ProjectDir)..\..\build\link7\asm&quot; mkdir &quot;$(ProjectDir)..\..\build\link7\asm&quot;&#x0D;&#x0A;if not exist &quot;$(ProjectDir)..\..\build\src&quot; mkdir &quot;$(ProjectDir)..\..\build\src&quot;"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
+			<Tool
+				Name="VCPostBuildEventTool"
+			/>
+		</Configuration>
+		<Configuration
+			Name="Normal|Win32"
+			OutputDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(PlatformName)"
+			IntermediateDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(PlatformName)\renderware"
+			ConfigurationType="4"
+			CharacterSet="0"
+			>
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				AdditionalIncludeDirectories="$(ProjectDir)..\..\src;$(ProjectDir)..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(ProjectDir)..\..\thirdparty\libogg-1.3.6\include;$(ProjectDir)..\..\thirdparty\libvorbis-1.3.7\include;$(VCInstallDir)include;$(VCInstallDir)PlatformSDK\include;$(ProjectDir)..\..\port\windows\vc8;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include"
+				IgnoreStandardIncludePath="true"
+				PreprocessorDefinitions="WIN32;_WINDOWS;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE"
+				RuntimeLibrary="0"
+				UsePrecompiledHeader="0"
+				WarningLevel="1"
+				DebugInformationFormat="3"
+			/>
+			<Tool
+				Name="VCLibrarianTool"
+			/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<Filter
+			Name="src"
+			>
+			<Filter
+				Name="RenderWare"
+				>
+				<Filter
+					Name="driver"
+					>
+					<Filter
+						Name="common"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\baprocfp.asm"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="ML baprocfp.asm"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\ML.EXE /nologo /c /coff /Cp /Fobuild\link7\asm\src_RenderWare_driver_common_baprocfp.obj src\RenderWare\driver\common\baprocfp.asm&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\link7\asm\src_RenderWare_driver_common_baprocfp.obj"
+								/>
+							</FileConfiguration>
+							<FileConfiguration
+								Name="Normal|Win32"
+								ExcludedFromBuild="true"
+								>
+								<Tool
+									Name="VCCLCompilerTool"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\baprocfp.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\barwtyp.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\cpuext.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 cpuext.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_common_cpuext.obj src\RenderWare\driver\common\cpuext.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_common_cpuext.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\cpuext.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\palquant.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 palquant.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_common_palquant.obj src\RenderWare\driver\common\palquant.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_common_palquant.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\portcpu.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\ssematml.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 ssematml.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_common_ssematml.obj src\RenderWare\driver\common\ssematml.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_common_ssematml.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\ssematml.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\x86matml.asm"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="ML x86matml.asm"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\ML.EXE /nologo /c /coff /Cp /Fobuild\link7\asm\src_RenderWare_driver_common_x86matml.obj src\RenderWare\driver\common\x86matml.asm&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\link7\asm\src_RenderWare_driver_common_x86matml.obj"
+								/>
+							</FileConfiguration>
+							<FileConfiguration
+								Name="Normal|Win32"
+								ExcludedFromBuild="true"
+								>
+								<Tool
+									Name="VCCLCompilerTool"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\x86matml.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\x86matvc.asm"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="ML x86matvc.asm"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc7\BIN\ML.EXE /nologo /c /coff /Cp /Fobuild\link7\asm\src_RenderWare_driver_common_x86matvc.obj src\RenderWare\driver\common\x86matvc.asm&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\link7\asm\src_RenderWare_driver_common_x86matvc.obj"
+								/>
+							</FileConfiguration>
+							<FileConfiguration
+								Name="Normal|Win32"
+								ExcludedFromBuild="true"
+								>
+								<Tool
+									Name="VCCLCompilerTool"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\common\x86matvc.h"
+							>
+						</File>
+					</Filter>
+					<Filter
+						Name="d3d9"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d92drend.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d92drend.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d92drend.obj src\RenderWare\driver\d3d9\d3d92drend.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d92drend.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d92drend.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9convrt.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9convrt.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9convrt.obj src\RenderWare\driver\d3d9\d3d9convrt.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9convrt.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9convrt.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9device.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9device.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9device.obj src\RenderWare\driver\d3d9\d3d9device.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9device.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9device.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9dxttex.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9dxttex.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9dxttex.obj src\RenderWare\driver\d3d9\d3d9dxttex.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9dxttex.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\D3D9lights.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 D3D9lights.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_D3D9lights.obj src\RenderWare\driver\d3d9\D3D9lights.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_D3D9lights.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\D3D9lights.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\D3D9pipe.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 D3D9pipe.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_D3D9pipe.obj src\RenderWare\driver\d3d9\D3D9pipe.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_D3D9pipe.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\D3D9pipe.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9raster.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9rendst.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9rendst.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9rendst.obj src\RenderWare\driver\d3d9\d3d9rendst.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9rendst.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9rendst.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9texdic.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9usage.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9usage.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9usage.obj src\RenderWare\driver\d3d9\d3d9usage.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9usage.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9usage.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9vertexbuffer.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9vertexbuffer.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9vertexbuffer.obj src\RenderWare\driver\d3d9\d3d9vertexbuffer.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9vertexbuffer.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9vertexbuffer.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9vertexdeclaration.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9vertexdeclaration.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9vertexdeclaration.obj src\RenderWare\driver\d3d9\d3d9vertexdeclaration.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9vertexdeclaration.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9vertexshader.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9vertexshader.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9vertexshader.obj src\RenderWare\driver\d3d9\d3d9vertexshader.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9vertexshader.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9vertexshader.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\d3d9vertexshaderutils.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 d3d9vertexshaderutils.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_d3d9vertexshaderutils.obj src\RenderWare\driver\d3d9\d3d9vertexshaderutils.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_d3d9vertexshaderutils.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 nodeD3D9AtomicAllInOne.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_nodeD3D9AtomicAllInOne.obj src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_nodeD3D9AtomicAllInOne.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 nodeD3D9SubmitNoLight.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_nodeD3D9SubmitNoLight.obj src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_nodeD3D9SubmitNoLight.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\driver\d3d9\nodeD3D9WorldSectorAllInOne.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 nodeD3D9WorldSectorAllInOne.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_driver_d3d9_nodeD3D9WorldSectorAllInOne.obj src\RenderWare\driver\d3d9\nodeD3D9WorldSectorAllInOne.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_driver_d3d9_nodeD3D9WorldSectorAllInOne.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+				</Filter>
+				<Filter
+					Name="plugin"
+					>
+					<Filter
+						Name="anisot"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\anisot\rpanisot.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rpanisot.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_anisot_rpanisot.obj src\RenderWare\plugin\anisot\rpanisot.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_anisot_rpanisot.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="hanim"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\hanim\rphanim.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rphanim.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_hanim_rphanim.obj src\RenderWare\plugin\hanim\rphanim.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_hanim_rphanim.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\hanim\stdkey.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 stdkey.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_hanim_stdkey.obj src\RenderWare\plugin\hanim\stdkey.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_hanim_stdkey.obj"
+								/>
+							</FileConfiguration>
+							<FileConfiguration
+								Name="Normal|Win32"
+								>
+								<Tool
+									Name="VCCLCompilerTool"
+									ObjectFile="$(IntDir)\hanim_stdkey.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="matfx"
+						>
+						<Filter
+							Name="d3d9"
+							>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 effectPipesD3D9.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_matfx_d3d9_effectPipesD3D9.obj src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_matfx_d3d9_effectPipesD3D9.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.h"
+								>
+							</File>
+						</Filter>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\matfx\effectPipes.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\matfx\matfx.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\matfx\rpmatfx.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rpmatfx.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_matfx_rpmatfx.obj src\RenderWare\plugin\matfx\rpmatfx.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_matfx_rpmatfx.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="skin2"
+						>
+						<Filter
+							Name="d3d9"
+							>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\rpplugin.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 skind3d9.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_skind3d9.obj src\RenderWare\plugin\skin2\d3d9\skind3d9.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_skind3d9.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9generic.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 skind3d9generic.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_skind3d9generic.obj src\RenderWare\plugin\skin2\d3d9\skind3d9generic.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_skind3d9generic.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9generic.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9instance.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 skind3d9instance.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_skind3d9instance.obj src\RenderWare\plugin\skin2\d3d9\skind3d9instance.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_skind3d9instance.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9instance.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 skind3d9pipesshared.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_skind3d9pipesshared.obj src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_skind3d9pipesshared.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9plain.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 skind3d9plain.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_skind3d9plain.obj src\RenderWare\plugin\skin2\d3d9\skind3d9plain.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_skind3d9plain.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9plain.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\ssematbl.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 ssematbl.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_ssematbl.obj src\RenderWare\plugin\skin2\d3d9\ssematbl.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_ssematbl.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\ssematbl.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\x86matbl.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 x86matbl.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_d3d9_x86matbl.obj src\RenderWare\plugin\skin2\d3d9\x86matbl.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_d3d9_x86matbl.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\plugin\skin2\d3d9\x86matbl.h"
+								>
+							</File>
+						</Filter>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\skin2\bsplit.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bsplit.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_bsplit.obj src\RenderWare\plugin\skin2\bsplit.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_bsplit.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\skin2\bsplit.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\skin2\rpskin.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rpskin.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_skin2_rpskin.obj src\RenderWare\plugin\skin2\rpskin.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_skin2_rpskin.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\skin2\skin.h"
+							>
+						</File>
+					</Filter>
+					<Filter
+						Name="uvanim"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\uvanim\linear.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 linear.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_uvanim_linear.obj src\RenderWare\plugin\uvanim\linear.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_uvanim_linear.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\uvanim\param.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 param.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_uvanim_param.obj src\RenderWare\plugin\uvanim\param.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_uvanim_param.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\uvanim\rpuvanim.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rpuvanim.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_uvanim_rpuvanim.obj src\RenderWare\plugin\uvanim\rpuvanim.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_uvanim_rpuvanim.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\plugin\uvanim\stdkey.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 stdkey.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_plugin_uvanim_stdkey.obj src\RenderWare\plugin\uvanim\stdkey.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_plugin_uvanim_stdkey.obj"
+								/>
+							</FileConfiguration>
+							<FileConfiguration
+								Name="Normal|Win32"
+								>
+								<Tool
+									Name="VCCLCompilerTool"
+									ObjectFile="$(IntDir)\uvanim_stdkey.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+				</Filter>
+				<Filter
+					Name="src"
+					>
+					<Filter
+						Name="os"
+						>
+						<Filter
+							Name="win"
+							>
+							<File
+								RelativePath="..\..\src\RenderWare\src\os\win\osintf.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 osintf.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_os_win_osintf.obj src\RenderWare\src\os\win\osintf.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_os_win_osintf.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\os\win\osintf.h"
+								>
+							</File>
+						</Filter>
+					</Filter>
+					<Filter
+						Name="pipe"
+						>
+						<Filter
+							Name="p2"
+							>
+							<Filter
+								Name="d3d9"
+								>
+								<File
+									RelativePath="..\..\src\RenderWare\src\pipe\p2\d3d9\im3dpipe.c"
+									>
+									<FileConfiguration
+										Name="Matching|Win32"
+										>
+										<Tool
+											Name="VCCustomBuildTool"
+											Description="VC6 im3dpipe.c"
+											CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_d3d9_im3dpipe.obj src\RenderWare\src\pipe\p2\d3d9\im3dpipe.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+											Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_d3d9_im3dpipe.obj"
+										/>
+									</FileConfiguration>
+								</File>
+								<File
+									RelativePath="..\..\src\RenderWare\src\pipe\p2\d3d9\im3dpipe.h"
+									>
+								</File>
+							</Filter>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\baim3d.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 baim3d.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_baim3d.obj src\RenderWare\src\pipe\p2\baim3d.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_baim3d.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\baim3d.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\bapipe.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 bapipe.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_bapipe.obj src\RenderWare\src\pipe\p2\bapipe.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_bapipe.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\bapipe.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2altmdl.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2altmdl.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2altmdl.obj src\RenderWare\src\pipe\p2\p2altmdl.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2altmdl.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2core.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2core.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2core.obj src\RenderWare\src\pipe\p2\p2core.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2core.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2core.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2define.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2define.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2define.obj src\RenderWare\src\pipe\p2\p2define.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2define.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2define.h"
+								>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2dep.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2dep.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2dep.obj src\RenderWare\src\pipe\p2\p2dep.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2dep.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2heap.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2heap.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2heap.obj src\RenderWare\src\pipe\p2\p2heap.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2heap.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2renderstate.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2renderstate.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2renderstate.obj src\RenderWare\src\pipe\p2\p2renderstate.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2renderstate.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2resort.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 p2resort.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_pipe_p2_p2resort.obj src\RenderWare\src\pipe\p2\p2resort.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_pipe_p2_p2resort.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\src\pipe\p2\p2resort.h"
+								>
+							</File>
+						</Filter>
+					</Filter>
+					<Filter
+						Name="plcore"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\babinary.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 babinary.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_babinary.obj src\RenderWare\src\plcore\babinary.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_babinary.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\babinary.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bacolor.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bacolor.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_bacolor.obj src\RenderWare\src\plcore\bacolor.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_bacolor.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bacolor.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\badevice.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\baerr.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 baerr.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_baerr.obj src\RenderWare\src\plcore\baerr.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_baerr.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\baerr.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bafsys.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bafsys.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_bafsys.obj src\RenderWare\src\plcore\bafsys.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_bafsys.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bafsys.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\balist.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 balist.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_balist.obj src\RenderWare\src\plcore\balist.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_balist.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bamatrix.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bamatrix.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_bamatrix.obj src\RenderWare\src\plcore\bamatrix.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_bamatrix.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bamatrix.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bamemory.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bamemory.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_bamemory.obj src\RenderWare\src\plcore\bamemory.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_bamemory.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bamemory.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\baresour.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 baresour.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_baresour.obj src\RenderWare\src\plcore\baresour.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_baresour.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\baresour.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bastream.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bastream.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_bastream.obj src\RenderWare\src\plcore\bastream.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_bastream.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bastream.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\batkbin.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 batkbin.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_batkbin.obj src\RenderWare\src\plcore\batkbin.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_batkbin.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\batkreg.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 batkreg.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_batkreg.obj src\RenderWare\src\plcore\batkreg.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_batkreg.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\batkreg.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bavector.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 bavector.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_bavector.obj src\RenderWare\src\plcore\bavector.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_bavector.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\bavector.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\resmem.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 resmem.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_resmem.obj src\RenderWare\src\plcore\resmem.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_resmem.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\resmem.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\rwgrp.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rwgrp.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_rwgrp.obj src\RenderWare\src\plcore\rwgrp.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_rwgrp.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\rwgrp.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\src\plcore\rwstring.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rwstring.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_plcore_rwstring.obj src\RenderWare\src\plcore\rwstring.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_plcore_rwstring.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<File
+						RelativePath="..\..\src\RenderWare\src\babbox.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 babbox.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_babbox.obj src\RenderWare\src\babbox.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_babbox.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\babincam.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 babincam.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_babincam.obj src\RenderWare\src\babincam.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_babincam.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\babinfrm.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 babinfrm.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_babinfrm.obj src\RenderWare\src\babinfrm.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_babinfrm.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\babintex.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 babintex.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_babintex.obj src\RenderWare\src\babintex.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_babintex.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\bacamera.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 bacamera.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_bacamera.obj src\RenderWare\src\bacamera.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_bacamera.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\bacamera.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\badevice.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 badevice.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_badevice.obj src\RenderWare\src\badevice.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_badevice.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baframe.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baframe.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_baframe.obj src\RenderWare\src\baframe.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_baframe.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baframe.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baimage.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baimage.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_baimage.obj src\RenderWare\src\baimage.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_baimage.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baimage.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baimras.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baimras.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_baimras.obj src\RenderWare\src\baimras.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_baimras.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baraster.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baraster.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_baraster.obj src\RenderWare\src\baraster.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_baraster.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baraster.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\baresamp.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baresamp.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_baresamp.obj src\RenderWare\src\baresamp.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_baresamp.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\basync.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 basync.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_basync.obj src\RenderWare\src\basync.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_basync.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\batextur.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 batextur.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_batextur.obj src\RenderWare\src\batextur.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_batextur.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\batextur.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\src\batypehf.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 batypehf.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_src_batypehf.obj src\RenderWare\src\batypehf.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_src_batypehf.obj"
+							/>
+						</FileConfiguration>
+					</File>
+				</Filter>
+				<Filter
+					Name="tool"
+					>
+					<Filter
+						Name="anim"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\anim\rpplugin.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\anim\rtanim.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rtanim.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_tool_anim_rtanim.obj src\RenderWare\tool\anim\rtanim.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_tool_anim_rtanim.obj"
+								/>
+							</FileConfiguration>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\anim\rtanim.h"
+							>
+						</File>
+					</Filter>
+					<Filter
+						Name="bmp"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\bmp\rpplugin.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\bmp\rtbmp.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rtbmp.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_tool_bmp_rtbmp.obj src\RenderWare\tool\bmp\rtbmp.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_tool_bmp_rtbmp.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="dict"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\dict\rpplugin.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\dict\rtdict.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rtdict.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_tool_dict_rtdict.obj src\RenderWare\tool\dict\rtdict.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_tool_dict_rtdict.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="png"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\png\rpplugin.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\png\rtpng.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rtpng.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_tool_png_rtpng.obj src\RenderWare\tool\png\rtpng.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_tool_png_rtpng.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="quat"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\quat\rpplugin.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\quat\rtquat.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rtquat.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_tool_quat_rtquat.obj src\RenderWare\tool\quat\rtquat.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_tool_quat_rtquat.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+					<Filter
+						Name="slerp"
+						>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\slerp\rpplugin.h"
+							>
+						</File>
+						<File
+							RelativePath="..\..\src\RenderWare\tool\slerp\rtslerp.c"
+							>
+							<FileConfiguration
+								Name="Matching|Win32"
+								>
+								<Tool
+									Name="VCCustomBuildTool"
+									Description="VC6 rtslerp.c"
+									CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_tool_slerp_rtslerp.obj src\RenderWare\tool\slerp\rtslerp.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+									Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_tool_slerp_rtslerp.obj"
+								/>
+							</FileConfiguration>
+						</File>
+					</Filter>
+				</Filter>
+				<Filter
+					Name="world"
+					>
+					<Filter
+						Name="pipe"
+						>
+						<Filter
+							Name="p2"
+							>
+							<Filter
+								Name="mbr"
+								>
+								<File
+									RelativePath="..\..\src\RenderWare\world\pipe\p2\mbr\native.c"
+									>
+									<FileConfiguration
+										Name="Matching|Win32"
+										>
+										<Tool
+											Name="VCCustomBuildTool"
+											Description="VC6 native.c"
+											CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_pipe_p2_mbr_native.obj src\RenderWare\world\pipe\p2\mbr\native.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+											Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_pipe_p2_mbr_native.obj"
+										/>
+									</FileConfiguration>
+								</File>
+								<File
+									RelativePath="..\..\src\RenderWare\world\pipe\p2\mbr\native.h"
+									>
+								</File>
+								<File
+									RelativePath="..\..\src\RenderWare\world\pipe\p2\mbr\rpplugin.h"
+									>
+								</File>
+								<File
+									RelativePath="..\..\src\RenderWare\world\pipe\p2\mbr\wrldpipe.c"
+									>
+									<FileConfiguration
+										Name="Matching|Win32"
+										>
+										<Tool
+											Name="VCCustomBuildTool"
+											Description="VC6 wrldpipe.c"
+											CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_pipe_p2_mbr_wrldpipe.obj src\RenderWare\world\pipe\p2\mbr\wrldpipe.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+											Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_pipe_p2_mbr_wrldpipe.obj"
+										/>
+									</FileConfiguration>
+								</File>
+								<File
+									RelativePath="..\..\src\RenderWare\world\pipe\p2\mbr\wrldpipe.h"
+									>
+								</File>
+							</Filter>
+							<File
+								RelativePath="..\..\src\RenderWare\world\pipe\p2\bapipew.c"
+								>
+								<FileConfiguration
+									Name="Matching|Win32"
+									>
+									<Tool
+										Name="VCCustomBuildTool"
+										Description="VC6 bapipew.c"
+										CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_pipe_p2_bapipew.obj src\RenderWare\world\pipe\p2\bapipew.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+										Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_pipe_p2_bapipew.obj"
+									/>
+								</FileConfiguration>
+							</File>
+							<File
+								RelativePath="..\..\src\RenderWare\world\pipe\p2\bapipew.h"
+								>
+							</File>
+						</Filter>
+					</Filter>
+					<File
+						RelativePath="..\..\src\RenderWare\world\babinwor.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 babinwor.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_babinwor.obj src\RenderWare\world\babinwor.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_babinwor.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\babinwor.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\baclump.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baclump.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_baclump.obj src\RenderWare\world\baclump.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_baclump.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\baclump.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bageomet.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 bageomet.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_bageomet.obj src\RenderWare\world\bageomet.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_bageomet.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bageomet.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\balight.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 balight.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_balight.obj src\RenderWare\world\balight.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_balight.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\balight.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bamateri.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 bamateri.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_bamateri.obj src\RenderWare\world\bamateri.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_bamateri.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bamateri.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bamatlst.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 bamatlst.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_bamatlst.obj src\RenderWare\world\bamatlst.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_bamatlst.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bamesh.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 bamesh.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_bamesh.obj src\RenderWare\world\bamesh.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_bamesh.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\bameshop.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 bameshop.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_bameshop.obj src\RenderWare\world\bameshop.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_bameshop.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\basector.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 basector.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_basector.obj src\RenderWare\world\basector.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_basector.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\basector.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\baworld.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baworld.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_baworld.obj src\RenderWare\world\baworld.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_baworld.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\baworobj.c"
+						>
+						<FileConfiguration
+							Name="Matching|Win32"
+							>
+							<Tool
+								Name="VCCustomBuildTool"
+								Description="VC6 baworobj.c"
+								CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Isrc /Ideps\rw36\RW36\Graphics\rwsdk\include\d3d9 /Ideps\oggvorbis-win32sdk-1.0.1\include /Fobuild\src\src_RenderWare_world_baworobj.obj src\RenderWare\world\baworobj.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+								Outputs="$(ProjectDir)..\..\build\src\src_RenderWare_world_baworobj.obj"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\baworobj.h"
+						>
+					</File>
+					<File
+						RelativePath="..\..\src\RenderWare\world\rpplugin.h"
+						>
+					</File>
+				</Filter>
+			</Filter>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

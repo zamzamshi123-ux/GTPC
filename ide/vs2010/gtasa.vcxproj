@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Matching|Win32">
+      <Configuration>Matching</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|Win32">
+      <Configuration>Normal</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|x64">
+      <Configuration>Normal</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7720DF1F-96C7-52EE-95F7-9F21E43EFEB6}</ProjectGuid>
+    <RootNamespace>gtasa</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <DXSDK_DIR Condition="'$(DXSDK_DIR)'==''">$(ProgramFiles)\Microsoft DirectX SDK (June 2010)\</DXSDK_DIR>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Configuration)\</IntDir>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <NMakeOutput>$(MSBuildProjectDirectory)\..\..\build\gta_sa.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;_WINDOWS;_MT</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\deps\oggvorbis-win32sdk-1.0.1\include;$(MSBuildProjectDirectory)\..\..\deps\vc7\INCLUDE;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include;$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include</NMakeIncludeSearchPath>
+    <NMakeForcedIncludes>$(MSBuildProjectDirectory)\..\..\src\Game\precompiled.h</NMakeForcedIncludes>
+    <IncludePath>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\deps\oggvorbis-win32sdk-1.0.1\include;$(MSBuildProjectDirectory)\..\..\deps\vc7\INCLUDE;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include;$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include</IncludePath>
+    <LocalDebuggerCommand>$(MSBuildProjectDirectory)\..\..\build\gta_sa.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(MSBuildProjectDirectory)\..\..\deps\game</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\gtasa\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+    <TargetName>gta_sa</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+    <LocalDebuggerWorkingDirectory>$(MSBuildProjectDirectory)\..\..\deps\game</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\gtasa\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+    <TargetName>gta_sa</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+    <LibraryPath>$(LibraryPath);$(DXSDK_DIR)Lib\x64</LibraryPath>
+    <LocalDebuggerWorkingDirectory>$(MSBuildProjectDirectory)\..\..\deps\game</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;$(MSBuildProjectDirectory)\..\..\thirdparty\prepared\jpeg-6b;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GTASA_PORT_IJG_JPEGLIB;XMD_H;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>$(MSBuildProjectDirectory)\..\..\src\Game\precompiled.h</ForcedIncludeFiles>
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;dinput8.lib;dsound.lib;ddraw.lib;dxguid.lib;strmiids.lib;winmm.lib;ws2_32.lib;d3dx9.lib;eax.lib;qtmlClient.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Lib;$(MSBuildProjectDirectory)\..\..\deps\eax-unified\lib;$(MSBuildProjectDirectory)\..\..\deps\qt6sdk\QT6 SDK (Win)\Interfaces &amp; Libraries\QTDevWin\Libraries;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>d3d9.dll;dinput8.dll;dsound.dll;ddraw.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NONMATCHING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;$(MSBuildProjectDirectory)\..\..\thirdparty\prepared\jpeg-6b;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WINDOWS;NOASM;RWINT32FROMFLOAT;GTASA_PORT_NO_EAX;GTASA_PORT_NO_QUICKTIME;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GTASA_PORT_IJG_JPEGLIB;XMD_H;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>$(MSBuildProjectDirectory)\..\..\src\Game\precompiled.h</ForcedIncludeFiles>
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;dinput8.lib;dsound.lib;dxguid.lib;strmiids.lib;winmm.lib;ws2_32.lib;d3dx9.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(MSBuildProjectDirectory)\..\..\deps\dxsdk-d3dx\build\native\release\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>d3d9.dll;dinput8.dll;dsound.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NONMATCHING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendAssocGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendAssociation.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendClumpData.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendHierarchy.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendNode.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendSequence.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendUpdate.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimManagerData.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimManagerData_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\CutsceneMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\CutsceneMgr_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\MemoryHeap.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\RpAnimBlend.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\RpAnimBlendClump.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAmbienceTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioChannel.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioEnvironment.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioHardwarePC.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioUtility.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AECollisionAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AECutsceneTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEDataStream.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEDoorAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEExplosionAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEFireAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEFrontendAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEGlobalWeaponAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPCBankLoader.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPCTrackLoader.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPedAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPedSpeechAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPedWeaponAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPoliceScannerAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AERadioTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEScriptAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AESmoothFadeThread.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AESoundManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStaticChannel_PC.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamingChannel.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamingDecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamThread.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamTransformer.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AETwinLoopSoundManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEUserRadioTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEVehicleAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEVorbisDecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWaterCannonAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWaveDecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWeaponAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWeatherAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWMADecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AudioEngine.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AudioEngineInit_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AudioFileQT.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\audiozones.cpp" />
+    <ClCompile Include="..\..\src\Game\Bugstar\BugstarInterface.cpp" />
+    <ClCompile Include="..\..\src\Game\Bugstar\BugstarPC.cpp" />
+    <ClCompile Include="..\..\src\Game\Buildings\Building.cpp" />
+    <ClCompile Include="..\..\src\Game\Buildings\IplStore.cpp" />
+    <ClCompile Include="..\..\src\Game\Clothes\clothes.cpp" />
+    <ClCompile Include="..\..\src\Game\Clothes\ClothesBuilder.cpp" />
+    <ClCompile Include="..\..\src\Game\Clothes\OctTree.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColAccel.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColBox.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColLine.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\Collision.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\CollisionPlugin.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColModel.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColPoint.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColSphere.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColStore.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColTriangle.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\TempColModels.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\autopilot.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\bridge.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\carai.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\carctrl.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\cheat.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\conversations.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\curves.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\darkel.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\entryexits.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\gamelogic.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\gangwars.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\garages.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\onsctime.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\pathfind.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\pedpath.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\phones.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\pickups.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\record.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\remote.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\replay.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\restart.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\roadblocks.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\Route.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script10.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script11.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script12.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script13.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script2.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script3.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script4.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script5.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script6.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script7.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script8.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script9.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\scriptdebug.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\setpieces.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\shopping.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\stuntjump.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\stunts.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\tag.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\trafficlights.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\accident.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Camera.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Clock.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\ControllerConfig.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Crime.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\cutscenecamera.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Debug.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Directory.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Dummy.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Entity.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\EntryInfoList.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\FileLoader.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\FileLoader_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\FileMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Fire.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Game.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\General.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Globals.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\inifile.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Init_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\KeyGen.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\LoadMonitor.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\localisation.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Main.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\MapStats.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\ModelIndices.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\obrstr.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Pad.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Physical.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Placeable.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\player.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Pools.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Profile.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\ps2keyboard.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\PtrList.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\QuadTree.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Range2D.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Range3D.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\references.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Renderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Ropes.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Stats.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\SurfaceTable.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\TimeCycle.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Timer.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\user.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Wanted.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\World.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\zones.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fx.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxEmitter.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxInterp.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxList.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxLoad.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxMem.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxPrim.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxSystem.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxUtils.cpp" />
+    <ClCompile Include="..\..\src\Game\Event\EventGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Event\Events.cpp" />
+    <ClCompile Include="..\..\src\Game\Event\EventSources.cpp" />
+    <ClCompile Include="..\..\src\Game\EventHandler\EventHandler.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\Frontend.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\Frontend_PC.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\hud.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\hud_colour.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\loadingscreen.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\Menus.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\MenuSystem.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\Radar.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\FurnitureManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\Interior.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorBedroom.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorInit_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorKitchen.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorLounge.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorOffice.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorShop.cpp" />
+    <ClCompile Include="..\..\src\Game\IOP\cdstream\eecdstream_osw.cpp" />
+    <ClCompile Include="..\..\src\Game\jpeg\jpeg.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\EulerAng.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Maths.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Matrix.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Quaternion.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Vector.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\AtomicModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\BaseModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\ClumpModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\LodAtomicModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\ModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\ModelInfoAccel.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\PedModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\VehicleModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\WeaponModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Network\NetMessages.cpp" />
+    <ClCompile Include="..\..\src\Game\Network\network.cpp" />
+    <ClCompile Include="..\..\src\Game\Network\NetworkPC.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\BreakObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\CutsceneObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\DummyObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\HandObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\Object.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\ObjectData.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\ProcObjects.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\Projectile.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\CivilianPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\CopPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\DummyPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\EmergencyPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\Gangs.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\Ped.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedAI.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedAttractor.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedComments.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedFight.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedGeometryAnalyser.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedIK.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedIntelligence.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\pedplacement.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedRoutes.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedTaskRecord.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedType.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PlayerPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PopCycle.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\Population.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\CarFXRenderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\CustomBuildingRenderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomBuildingDNPipeline.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomBuildingPipeline.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomCarEnvMapPipeline.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomPipelinesCommon.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\PC_GrassRenderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\PC_PlantsMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\PC_PlantsMgr_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Ragdoll\BoneNode.cpp" />
+    <ClCompile Include="..\..\src\Game\Ragdoll\IKChain.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\2dEffect.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\birds.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\clouds.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\color.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Coronas.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\credits.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\credits_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\CustomCarPlateMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\CustomRoadsignMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Draw.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\fluff.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\font.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\glass.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\gridref.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\lightning.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Lines.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\mblur.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\occlusion.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\PlayerSkin.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\PointLights.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\PostEffects.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\RealTimeShadow.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\rubbish.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Shadows.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\skidmarks.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\specialfx.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Sprite.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\sprite2d.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\StencilShadows.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\streaming.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\watercannon.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\weather.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\windmodifiers.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\worldscan.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\zonecull.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\ClumpLoad.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\d3d9raster.c">
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\RwStuff\d3d9texdic.c">
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\RwStuff\handy.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\lights.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\MemoryMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\NodeNamePlugin.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\PipelinePlugin.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\RwCam.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\TexturePool.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\TxdLoad.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\TxdStore.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\VisibilityPlugins.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\GenericGameStorage.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\GenericGameStorage_overlap.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\PCSave.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\savegame_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\skeleton\skeleton.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\cover.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\PlayerRelationships.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\Task.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAllocator\formation.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAllocator\taskallocator.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAnims.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAttack.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskBasic.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCar.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCarAccessories.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCarUtils.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCollisionResponse.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCounter.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskEmergencyServices.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskFlee.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskGangs.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskGoTo.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskInterior.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskJumpFall.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskPartner.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskPlayer.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskPolice.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskSecondary.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskSeekEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskThreatResponse.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskTypes.cpp" />
+    <ClCompile Include="..\..\src\Game\Text\messages.cpp" />
+    <ClCompile Include="..\..\src\Game\Text\pager.cpp" />
+    <ClCompile Include="..\..\src\Game\Text\text.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Automobile.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Bike.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Bmx.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\boat.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\cargen.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\cranes.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\DamageMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\door.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Floater.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\handlingMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Heli.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\MonsterTruck.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Planes.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\QuadBike.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Trailer.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\train.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Transmission.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Vehicle.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\VehicleAnimGroupData.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\WaterCreatures.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\WaterLevel.cpp" />
+    <ClCompile Include="..\..\src\Game\VU\CustomGrassPipe\PlantSurfPropMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\BulletInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\Explosion.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\ProjectileInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\ShotInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\Weapon.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\WeaponEffects.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\WeaponInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\win\event.cpp" />
+    <ClCompile Include="..\..\src\Game\win\osw.cpp" />
+    <ClCompile Include="..\..\src\Game\win\protCheck.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\src\Game\win\gta_sa.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendAssocGroup.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendAssociation.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendClumpData.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendHierarchy.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendKeyFrame.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendNode.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendSequence.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimManager.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimManagerData.h" />
+    <ClInclude Include="..\..\src\Game\Animation\CutsceneMgr.h" />
+    <ClInclude Include="..\..\src\Game\Animation\List.h" />
+    <ClInclude Include="..\..\src\Game\Animation\MemoryHeap.h" />
+    <ClInclude Include="..\..\src\Game\Animation\RpAnimBlend.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAmbienceTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioChannel.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioEnvironment.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioHardware.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioUtility.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEBankLoader.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEBasicDefinitions.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AECollisionAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AECutsceneTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEDataStream.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEDoorAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEExplosionAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEFireAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEFrontendAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEGlobalWeaponAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEMP3BankLoader.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedSpeechAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedSpeechAudioEntityData.inl" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedWeaponAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPoliceScannerAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AERadioTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEScriptAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AESmoothFadeThread.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AESoundManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStaticChannel.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamingChannel.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamingDecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamThread.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamTransformer.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AETrackLoader.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AETwinLoopSoundManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEUserRadioTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEVehicleAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEVorbisDecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWaterCannonAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWaveDecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWeaponAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWeatherAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWMADecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioCollisionTypes.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioEngine.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioFileQT.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioTracks.h" />
+    <ClInclude Include="..\..\src\Game\Audio\audiozones.h" />
+    <ClInclude Include="..\..\src\Game\Audio\IOPAudioRPC.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\EmgSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GameAudioEvents.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GenSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GfdSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GlobalSpeechContexts.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GngSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\ModelToVoice.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\Pain.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\PlySpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\SoundBanks.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\SoundBankSlots.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\Sounds.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\SpeechContexts.h" />
+    <ClInclude Include="..\..\src\Game\Audio\RadioLookup.h" />
+    <ClInclude Include="..\..\src\Game\Audio\RadioStations.h" />
+    <ClInclude Include="..\..\src\Game\Audio\ScriptAudioEvents.h" />
+    <ClInclude Include="..\..\src\Game\Bugstar\BugstarInterface.h" />
+    <ClInclude Include="..\..\src\Game\Bugstar\BugstarPC.h" />
+    <ClInclude Include="..\..\src\Game\Buildings\Building.h" />
+    <ClInclude Include="..\..\src\Game\Buildings\IplStore.h" />
+    <ClInclude Include="..\..\src\Game\Clothes\clothes.h" />
+    <ClInclude Include="..\..\src\Game\Clothes\ClothesBuilder.h" />
+    <ClInclude Include="..\..\src\Game\Clothes\OctTree.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColAccel.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColBox.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColData.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColLine.h" />
+    <ClInclude Include="..\..\src\Game\Collision\Collision.h" />
+    <ClInclude Include="..\..\src\Game\Collision\CollisionPlugin.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColModel.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColPoint.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColSphere.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColStore.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColTriangle.h" />
+    <ClInclude Include="..\..\src\Game\Collision\CompressedFloat.h" />
+    <ClInclude Include="..\..\src\Game\Collision\StoredCollPoly.h" />
+    <ClInclude Include="..\..\src\Game\Collision\TempColModels.h" />
+    <ClInclude Include="..\..\src\Game\Control\autopilot.h" />
+    <ClInclude Include="..\..\src\Game\Control\bridge.h" />
+    <ClInclude Include="..\..\src\Game\Control\carai.h" />
+    <ClInclude Include="..\..\src\Game\Control\carctrl.h" />
+    <ClInclude Include="..\..\src\Game\Control\cheat.h" />
+    <ClInclude Include="..\..\src\Game\Control\CheatKeys.h" />
+    <ClInclude Include="..\..\src\Game\Control\commands.h" />
+    <ClInclude Include="..\..\src\Game\Control\conversations.h" />
+    <ClInclude Include="..\..\src\Game\Control\curves.h" />
+    <ClInclude Include="..\..\src\Game\Control\darkel.h" />
+    <ClInclude Include="..\..\src\Game\Control\entryexits.h" />
+    <ClInclude Include="..\..\src\Game\Control\gamelogic.h" />
+    <ClInclude Include="..\..\src\Game\Control\gangwars.h" />
+    <ClInclude Include="..\..\src\Game\Control\garages.h" />
+    <ClInclude Include="..\..\src\Game\Control\onsctime.h" />
+    <ClInclude Include="..\..\src\Game\Control\pathfind.h" />
+    <ClInclude Include="..\..\src\Game\Control\pedpath.h" />
+    <ClInclude Include="..\..\src\Game\Control\phones.h" />
+    <ClInclude Include="..\..\src\Game\Control\pickups.h" />
+    <ClInclude Include="..\..\src\Game\Control\record.h" />
+    <ClInclude Include="..\..\src\Game\Control\remote.h" />
+    <ClInclude Include="..\..\src\Game\Control\replay.h" />
+    <ClInclude Include="..\..\src\Game\Control\restart.h" />
+    <ClInclude Include="..\..\src\Game\Control\roadblocks.h" />
+    <ClInclude Include="..\..\src\Game\Control\Route.h" />
+    <ClInclude Include="..\..\src\Game\Control\script.h" />
+    <ClInclude Include="..\..\src\Game\Control\setpieces.h" />
+    <ClInclude Include="..\..\src\Game\Control\shopping.h" />
+    <ClInclude Include="..\..\src\Game\Control\stuntjump.h" />
+    <ClInclude Include="..\..\src\Game\Control\tag.h" />
+    <ClInclude Include="..\..\src\Game\Control\trafficlights.h" />
+    <ClInclude Include="..\..\src\Game\Core\Accident.h" />
+    <ClInclude Include="..\..\src\Game\Core\Arch64Serialize.h" />
+    <ClInclude Include="..\..\src\Game\Core\Camera.h" />
+    <ClInclude Include="..\..\src\Game\Core\Clock.h" />
+    <ClInclude Include="..\..\src\Game\Core\controllerconfig.h" />
+    <ClInclude Include="..\..\src\Game\Core\Crime.h" />
+    <ClInclude Include="..\..\src\Game\Core\Debug.h" />
+    <ClInclude Include="..\..\src\Game\Core\Directory.h" />
+    <ClInclude Include="..\..\src\Game\Core\dma.h" />
+    <ClInclude Include="..\..\src\Game\Core\Dummy.h" />
+    <ClInclude Include="..\..\src\Game\Core\Entity.h" />
+    <ClInclude Include="..\..\src\Game\Core\EntryInfoList.h" />
+    <ClInclude Include="..\..\src\Game\Core\EntryInfoNode.h" />
+    <ClInclude Include="..\..\src\Game\Core\FileLoader.h" />
+    <ClInclude Include="..\..\src\Game\Core\FileMgr.h" />
+    <ClInclude Include="..\..\src\Game\Core\Fire.h" />
+    <ClInclude Include="..\..\src\Game\Core\Game.h" />
+    <ClInclude Include="..\..\src\Game\Core\General.h" />
+    <ClInclude Include="..\..\src\Game\Core\Globals.h" />
+    <ClInclude Include="..\..\src\Game\Core\inifile.h" />
+    <ClInclude Include="..\..\src\Game\Core\Init_overlay.h" />
+    <ClInclude Include="..\..\src\Game\Core\KeyGen.h" />
+    <ClInclude Include="..\..\src\Game\Core\LoadMonitor.h" />
+    <ClInclude Include="..\..\src\Game\Core\localisation.h" />
+    <ClInclude Include="..\..\src\Game\Core\Main.h" />
+    <ClInclude Include="..\..\src\Game\Core\ModelIds.h" />
+    <ClInclude Include="..\..\src\Game\Core\ModelIndices.h" />
+    <ClInclude Include="..\..\src\Game\Core\MovieTool.h" />
+    <ClInclude Include="..\..\src\Game\Core\obrstr.h" />
+    <ClInclude Include="..\..\src\Game\Core\Pad.h" />
+    <ClInclude Include="..\..\src\Game\Core\Physical.h" />
+    <ClInclude Include="..\..\src\Game\Core\Placeable.h" />
+    <ClInclude Include="..\..\src\Game\Core\player.h" />
+    <ClInclude Include="..\..\src\Game\Core\Pools.h" />
+    <ClInclude Include="..\..\src\Game\Core\Profile.h" />
+    <ClInclude Include="..\..\src\Game\Core\PS2Keyboard.h" />
+    <ClInclude Include="..\..\src\Game\Core\PtrList.h" />
+    <ClInclude Include="..\..\src\Game\Core\QuadTree.h" />
+    <ClInclude Include="..\..\src\Game\Core\Range2D.h" />
+    <ClInclude Include="..\..\src\Game\Core\Range3D.h" />
+    <ClInclude Include="..\..\src\Game\Core\references.h" />
+    <ClInclude Include="..\..\src\Game\Core\Renderer.h" />
+    <ClInclude Include="..\..\src\Game\Core\ropes.h" />
+    <ClInclude Include="..\..\src\Game\Core\Sector.h" />
+    <ClInclude Include="..\..\src\Game\Core\Stats.h" />
+    <ClInclude Include="..\..\src\Game\Core\StatsDisplayList.h" />
+    <ClInclude Include="..\..\src\Game\Core\SurfaceTable.h" />
+    <ClInclude Include="..\..\src\Game\Core\TimeCycle.h" />
+    <ClInclude Include="..\..\src\Game\Core\Timer.h" />
+    <ClInclude Include="..\..\src\Game\Core\user.h" />
+    <ClInclude Include="..\..\src\Game\Core\Wanted.h" />
+    <ClInclude Include="..\..\src\Game\Core\World.h" />
+    <ClInclude Include="..\..\src\Game\Core\zones.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fx.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxEmitter.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxInfo.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxInterp.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxList.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxManager.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxMem.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxPrim.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxSystem.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxUtils.h" />
+    <ClInclude Include="..\..\src\Game\Event\EventGroup.h" />
+    <ClInclude Include="..\..\src\Game\Event\Events.h" />
+    <ClInclude Include="..\..\src\Game\Event\EventSources.h" />
+    <ClInclude Include="..\..\src\Game\Event\EventTypes.h" />
+    <ClInclude Include="..\..\src\Game\EventHandler\EventHandler.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\Frontend.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\hud.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\hud_colour.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\loadingscreen.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\Menus.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\menusystem.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\Radar.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\FurnitureManager.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\Interior.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\InteriorGroup.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\InteriorManager.h" />
+    <ClInclude Include="..\..\src\Game\IOP\cdstream\CdStream.h" />
+    <ClInclude Include="..\..\src\Game\jpeg\jpeg.h" />
+    <ClInclude Include="..\..\src\Game\jpeg\jpeglib.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Maths.h" />
+    <ClInclude Include="..\..\src\Game\Maths\matrix.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Quaternion.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Rect.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Vector.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Vector2D.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\AtomicModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\BaseModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\ClumpModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\LodAtomicModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\ModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\ModelInfoAccel.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\PedModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\TimeModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\VehicleModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\WeaponModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\Network\NetMessages.h" />
+    <ClInclude Include="..\..\src\Game\Network\NetworkPC.h" />
+    <ClInclude Include="..\..\src\Game\Objects\BreakObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\CutsceneObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\DummyObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\HandObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\Object.h" />
+    <ClInclude Include="..\..\src\Game\Objects\ObjectData.h" />
+    <ClInclude Include="..\..\src\Game\Objects\ProcObjects.h" />
+    <ClInclude Include="..\..\src\Game\Objects\Projectile.h" />
+    <ClInclude Include="..\..\src\Game\Peds\CivilianPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\copped.h" />
+    <ClInclude Include="..\..\src\Game\Peds\DummyPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\EmergencyPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\Gangs.h" />
+    <ClInclude Include="..\..\src\Game\Peds\Ped.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedAttractor.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedGeometryAnalyser.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedGroup.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedIK.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedIntelligence.h" />
+    <ClInclude Include="..\..\src\Game\Peds\pedplacement.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedTaskRecord.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedType.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PlayerPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PopCycle.h" />
+    <ClInclude Include="..\..\src\Game\Peds\population.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\CarFXRenderer.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\CustomBuildingRenderer.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomBuildingDNPipeline.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomBuildingPipeline.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomCarEnvMapPipeline.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomPipelinesCommon.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\PC_GrassRenderer.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\PC_PlantsMgr.h" />
+    <ClInclude Include="..\..\src\Game\precompiled.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_anim.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_empty.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_entryexits.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_game.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_maths.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_mfirst.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_mtimer.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_placeable.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_script.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_short.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_streaming.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_vtimer.h" />
+    <ClInclude Include="..\..\src\Game\Ragdoll\BoneNode.h" />
+    <ClInclude Include="..\..\src\Game\Ragdoll\IKChain.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\2DEffect.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\birds.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\clouds.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\color.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Coronas.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\credits.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\CustomCarPlateMgr.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\CustomRoadsignMgr.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Draw.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\fluff.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\font.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\glass.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\gridref.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\HierarchyIds.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Lines.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\mblur.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\occlusion.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\PlayerSkin.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\pointlights.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\PostEffects.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\RealTimeShadow.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\rubbish.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Shadows.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\skidmarks.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\specialfx.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Sprite.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\sprite2d.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\StencilShadows.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Streaming.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\watercannon.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\weather.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\windmodifiers.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\worldscan.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\zonecull.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\ClumpLoad.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\handy.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\lights.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\MemoryMgr.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\NodeNamePlugin.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\PipelinePlugin.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\RwCam.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\setup.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\TexturePool.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\TxdLoad.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\TxdStore.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\VisibilityPlugins.h" />
+    <ClInclude Include="..\..\src\Game\SaveLoad\GenericGameStorage.h" />
+    <ClInclude Include="..\..\src\Game\SaveLoad\pcsave.h" />
+    <ClInclude Include="..\..\src\Game\SaveLoad\SaveStructures.h" />
+    <ClInclude Include="..\..\src\Game\skeleton\platform.h" />
+    <ClInclude Include="..\..\src\Game\skeleton\skeleton.h" />
+    <ClInclude Include="..\..\src\Game\Task\cover.h" />
+    <ClInclude Include="..\..\src\Game\Task\PlayerRelationships.h" />
+    <ClInclude Include="..\..\src\Game\Task\Task.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAllocator\formation.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAllocator\taskallocator.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAnims.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAttack.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskBasic.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCar.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCarAccessories.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCarUtils.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCollisionResponse.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskEmergencyServices.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskFlee.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskGangs.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskGoTo.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskInterior.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskJumpFall.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskManager.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskPartner.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskPlayer.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskPolice.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskSecondary.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskSeekEntity.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskThreatResponse.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskTimer.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskTypes.h" />
+    <ClInclude Include="..\..\src\Game\Templates\gtastack.h" />
+    <ClInclude Include="..\..\src\Game\Templates\LinkList.h" />
+    <ClInclude Include="..\..\src\Game\Templates\Pool.h" />
+    <ClInclude Include="..\..\src\Game\Templates\Store.h" />
+    <ClInclude Include="..\..\src\Game\Text\messages.h" />
+    <ClInclude Include="..\..\src\Game\Text\text.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Automobile.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Bike.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Bmx.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Boat.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\cargen.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\component.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\cranes.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\DamageMgr.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\door.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Floater.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\handlingMgr.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Heli.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\MonsterTruck.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Planes.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\QuadBike.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Trailer.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\train.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Transmission.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Vehicle.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\VehicleAnimGroupData.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\WaterCreatures.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\WaterLevel.h" />
+    <ClInclude Include="..\..\src\Game\VU\CustomGrassPipe\PlantSurfPropMgr.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\BulletInfo.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\explosion.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\ProjectileInfo.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\ShotInfo.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\Weapon.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\WeaponEffects.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\WeaponInfo.h" />
+    <ClInclude Include="..\..\src\Game\win\event.h" />
+    <ClInclude Include="..\..\src\Game\win\GameState.h" />
+    <ClInclude Include="..\..\src\Game\win\osw.h" />
+    <ClInclude Include="..\..\src\Game\win\protCheck.h" />
+    <ClInclude Include="..\..\src\Game\win\win.h" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)'=='Normal'">
+    <ProjectReference Include="renderware.vcxproj">
+      <Project>{AE75C8CD-C66B-586D-B0B5-4B66C30847B2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="zlib.vcxproj">
+      <Project>{1C48F3B9-CDE0-5746-B332-A4AAACBCAD66}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libpng.vcxproj">
+      <Project>{68AD9A32-9D47-5DC0-BE32-F1BE9DE6E561}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libogg.vcxproj">
+      <Project>{ACE36B5A-ABA7-5D31-9AF5-D758FB2DB0BA}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libvorbis.vcxproj">
+      <Project>{02CA736A-FEA9-5D59-9C74-16CCF75F1DA9}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libjpeg.vcxproj">
+      <Project>{42A30B68-6DE2-57B9-91CB-837E89364569}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\matching.targets" Condition="'$(Configuration)'=='Matching'" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

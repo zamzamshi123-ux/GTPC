@@ -1,0 +1,5 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rpmatfx.lib
+"..\src\src_RenderWare_plugin_matfx_rpmatfx.obj"
+"..\src\src_RenderWare_plugin_matfx_d3d9_effectPipesD3D9.obj"

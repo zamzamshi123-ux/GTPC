@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtasa", "gtasa.vcproj", "{36AC5813-72CF-5834-835E-4C3CE70A60EB}"
+	ProjectSection(ProjectDependencies) = postProject
+		{25ECF772-CDB3-5ED1-B12C-C1AEC7334608} = {25ECF772-CDB3-5ED1-B12C-C1AEC7334608}
+		{A3995955-4BFB-5A33-AA78-A5A6B2856798} = {A3995955-4BFB-5A33-AA78-A5A6B2856798}
+		{7E2836EC-7798-5094-9D4C-7F110EAA6216} = {7E2836EC-7798-5094-9D4C-7F110EAA6216}
+		{3B0C1A6A-E2FF-5276-8BE0-A48CF2099D47} = {3B0C1A6A-E2FF-5276-8BE0-A48CF2099D47}
+		{3AF8EA71-8B13-5311-BE7D-995DA5662842} = {3AF8EA71-8B13-5311-BE7D-995DA5662842}
+		{2E58E99B-67BC-565B-8F85-389C09482634} = {2E58E99B-67BC-565B-8F85-389C09482634}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "renderware", "renderware.vcproj", "{25ECF772-CDB3-5ED1-B12C-C1AEC7334608}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib", "zlib.vcproj", "{A3995955-4BFB-5A33-AA78-A5A6B2856798}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libpng", "libpng.vcproj", "{7E2836EC-7798-5094-9D4C-7F110EAA6216}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libogg", "libogg.vcproj", "{3B0C1A6A-E2FF-5276-8BE0-A48CF2099D47}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libvorbis", "libvorbis.vcproj", "{3AF8EA71-8B13-5311-BE7D-995DA5662842}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libjpeg", "libjpeg.vcproj", "{2E58E99B-67BC-565B-8F85-389C09482634}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Matching|Win32 = Matching|Win32
+		Normal|Win32 = Normal|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36AC5813-72CF-5834-835E-4C3CE70A60EB}.Matching|Win32.ActiveCfg = Matching|Win32
+		{36AC5813-72CF-5834-835E-4C3CE70A60EB}.Matching|Win32.Build.0 = Matching|Win32
+		{36AC5813-72CF-5834-835E-4C3CE70A60EB}.Normal|Win32.ActiveCfg = Normal|Win32
+		{36AC5813-72CF-5834-835E-4C3CE70A60EB}.Normal|Win32.Build.0 = Normal|Win32
+		{25ECF772-CDB3-5ED1-B12C-C1AEC7334608}.Matching|Win32.ActiveCfg = Matching|Win32
+		{25ECF772-CDB3-5ED1-B12C-C1AEC7334608}.Matching|Win32.Build.0 = Matching|Win32
+		{25ECF772-CDB3-5ED1-B12C-C1AEC7334608}.Normal|Win32.ActiveCfg = Normal|Win32
+		{25ECF772-CDB3-5ED1-B12C-C1AEC7334608}.Normal|Win32.Build.0 = Normal|Win32
+		{A3995955-4BFB-5A33-AA78-A5A6B2856798}.Matching|Win32.ActiveCfg = Matching|Win32
+		{A3995955-4BFB-5A33-AA78-A5A6B2856798}.Matching|Win32.Build.0 = Matching|Win32
+		{A3995955-4BFB-5A33-AA78-A5A6B2856798}.Normal|Win32.ActiveCfg = Normal|Win32
+		{A3995955-4BFB-5A33-AA78-A5A6B2856798}.Normal|Win32.Build.0 = Normal|Win32
+		{7E2836EC-7798-5094-9D4C-7F110EAA6216}.Matching|Win32.ActiveCfg = Matching|Win32
+		{7E2836EC-7798-5094-9D4C-7F110EAA6216}.Matching|Win32.Build.0 = Matching|Win32
+		{7E2836EC-7798-5094-9D4C-7F110EAA6216}.Normal|Win32.ActiveCfg = Normal|Win32
+		{7E2836EC-7798-5094-9D4C-7F110EAA6216}.Normal|Win32.Build.0 = Normal|Win32
+		{3B0C1A6A-E2FF-5276-8BE0-A48CF2099D47}.Matching|Win32.ActiveCfg = Normal|Win32
+		{3B0C1A6A-E2FF-5276-8BE0-A48CF2099D47}.Normal|Win32.ActiveCfg = Normal|Win32
+		{3B0C1A6A-E2FF-5276-8BE0-A48CF2099D47}.Normal|Win32.Build.0 = Normal|Win32
+		{3AF8EA71-8B13-5311-BE7D-995DA5662842}.Matching|Win32.ActiveCfg = Normal|Win32
+		{3AF8EA71-8B13-5311-BE7D-995DA5662842}.Normal|Win32.ActiveCfg = Normal|Win32
+		{3AF8EA71-8B13-5311-BE7D-995DA5662842}.Normal|Win32.Build.0 = Normal|Win32
+		{2E58E99B-67BC-565B-8F85-389C09482634}.Matching|Win32.ActiveCfg = Matching|Win32
+		{2E58E99B-67BC-565B-8F85-389C09482634}.Matching|Win32.Build.0 = Matching|Win32
+		{2E58E99B-67BC-565B-8F85-389C09482634}.Normal|Win32.ActiveCfg = Normal|Win32
+		{2E58E99B-67BC-565B-8F85-389C09482634}.Normal|Win32.Build.0 = Normal|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,1340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Matching|Win32">
+      <Configuration>Matching</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|Win32">
+      <Configuration>Normal</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|x64">
+      <Configuration>Normal</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{10DFD513-722C-5526-8BE0-30FE99D88990}</ProjectGuid>
+    <RootNamespace>gtasa</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!-- Matching: the compiler of this project's units (tools/project.py): vc7 is VS.NET 2002's cl 13,
+       vc6 VC6 SP5 with the Processor Pack, RenderWare's -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">
+    <MatchingToolchain>vc7</MatchingToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Configuration)\</IntDir>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <NMakeOutput>$(MSBuildProjectDirectory)\..\..\build\gta_sa.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;_WINDOWS;_MT</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\deps\oggvorbis-win32sdk-1.0.1\include;$(MSBuildProjectDirectory)\..\..\deps\vc7\INCLUDE;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include;$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include</NMakeIncludeSearchPath>
+    <NMakeForcedIncludes>$(MSBuildProjectDirectory)\..\..\src\Game\precompiled.h</NMakeForcedIncludes>
+    <IncludePath>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\deps\oggvorbis-win32sdk-1.0.1\include;$(MSBuildProjectDirectory)\..\..\deps\vc7\INCLUDE;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include;$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include</IncludePath>
+    <LocalDebuggerCommand>$(MSBuildProjectDirectory)\..\..\build\gta_sa.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(MSBuildProjectDirectory)\..\..\deps\game</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\gtasa\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+    <TargetName>gta_sa</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+    <LocalDebuggerWorkingDirectory>$(MSBuildProjectDirectory)\..\..\deps\game</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\gtasa\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+    <TargetName>gta_sa</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+    <LocalDebuggerWorkingDirectory>$(MSBuildProjectDirectory)\..\..\deps\game</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">
+    <!-- Matching: every unit's settings as tools/build.py, ide/matching.targets and the other IDEs' Matching
+         compile it (tools/project.py reads them): the switches the original's cl was given, the headers'
+         folders and the precompiled header, which a unit's own metadata may change -->
+    <ClCompile>
+      <AdditionalOptions>/O2 /Gy /GX /MT /J</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\deps\oggvorbis-win32sdk-1.0.1\include</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Game/precompiled.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>Game/precompiled.h</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;$(MSBuildProjectDirectory)\..\..\thirdparty\prepared\jpeg-6b;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;GTASA_PORT_AUDIO_OPENAL;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GTASA_PORT_IJG_JPEGLIB;XMD_H;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+      <ForcedIncludeFiles>$(MSBuildProjectDirectory)\..\..\src\Game\precompiled.h</ForcedIncludeFiles>
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;dinput8.lib;ddraw.lib;dxguid.lib;strmiids.lib;winmm.lib;ws2_32.lib;d3dx9.lib;qtmlClient.lib;OpenAL32.lib;legacy_stdio_definitions.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Lib;$(MSBuildProjectDirectory)\..\..\deps\qt6sdk\QT6 SDK (Win)\Interfaces &amp; Libraries\QTDevWin\Libraries;$(MSBuildProjectDirectory)\..\..\deps\openal-soft\build\libs\Win32;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>d3d9.dll;dinput8.dll;ddraw.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NONMATCHING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;$(MSBuildProjectDirectory)\..\..\thirdparty\prepared\jpeg-6b;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WINDOWS;NOASM;RWINT32FROMFLOAT;GTASA_PORT_AUDIO_OPENAL;GTASA_PORT_USERTRACKS_FFMPEG;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;GTASA_PORT_IJG_JPEGLIB;XMD_H;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+      <ForcedIncludeFiles>$(MSBuildProjectDirectory)\..\..\src\Game\precompiled.h</ForcedIncludeFiles>
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d9.lib;dinput8.lib;dxguid.lib;strmiids.lib;winmm.lib;ws2_32.lib;d3dx9.lib;OpenAL32.lib;avformat.lib;avcodec.lib;avutil.lib;swresample.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(MSBuildProjectDirectory)\..\..\deps\dxsdk-d3dx\build\native\release\lib\x64;$(MSBuildProjectDirectory)\..\..\deps\openal-soft\build\libs\Win64;$(MSBuildProjectDirectory)\..\..\deps\ffmpeg-win64\build\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <DelayLoadDLLs>d3d9.dll;dinput8.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NONMATCHING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\port\linux\audio\dsound_openal.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Matching'">true</ExcludedFromBuild>
+      <ForcedIncludeFiles Condition="'$(Configuration)'=='Normal'"></ForcedIncludeFiles>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)'=='Normal'">$(MSBuildProjectDirectory)\..\..\deps\openal-soft\build\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="..\..\port\linux\audio\usertracks_ffmpeg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Matching'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Platform)'=='Win32'">true</ExcludedFromBuild>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)'=='Normal'">$(MSBuildProjectDirectory)\..\..\src\Game;$(MSBuildProjectDirectory)\..\..\deps\ffmpeg-win64\build\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendAssocGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendAssociation.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendClumpData.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendHierarchy.cpp" />
+    <!-- NO_PCH_UNITS' (copies 9 to 3 without the .pch, pcho): 1 to 0, InitSlerp -->
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendNode.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendSequence.cpp" />
+    <!-- 4 to 1 -->
+    <ClCompile Include="..\..\src\Game\Animation\AnimBlendUpdate.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- SHORT_PCH_UNITS' (TLATE's 14 to 8, short's 9 to 5): 5 to 0, AddListLink, CQuaternion::Invert,
+         CAnimBlendStaticAssociation::SetFlag, CAnimBlendAssociation's SetFlags and GetList; Draw.h and matrix.h out of
+         the list in place of an IL-only AtomicModelInfo.h line (#4435) -->
+    <ClCompile Include="..\..\src\Game\Animation\AnimManager.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_anim.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_anim.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Animation\AnimManagerData.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\AnimManagerData_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\CutsceneMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\CutsceneMgr_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\MemoryHeap.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\RpAnimBlend.cpp" />
+    <ClCompile Include="..\..\src\Game\Animation\RpAnimBlendClump.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAmbienceTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioChannel.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioEnvironment.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioHardwarePC.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEAudioUtility.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AECollisionAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AECutsceneTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEDataStream.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEDoorAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEExplosionAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEFireAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEFrontendAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEGlobalWeaponAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPCBankLoader.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPCTrackLoader.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPedAudioEntity.cpp" />
+    <!-- 1 to 0 -->
+    <ClCompile Include="..\..\src\Game\Audio\AEPedSpeechAudioEntity.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Audio\AEPedWeaponAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEPoliceScannerAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AERadioTrackManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEScriptAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AESmoothFadeThread.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AESoundManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStaticChannel_PC.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamingChannel.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamingDecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamThread.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEStreamTransformer.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AETwinLoopSoundManager.cpp" />
+    <!-- precompiled.h's: 1 to 0, CFileMgr::GetCurrentDirectory, with FileMgr.h after CUserTracksStuff::SetScanState -->
+    <ClCompile Include="..\..\src\Game\Audio\AEUserRadioTrackManager.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Audio\AEVehicleAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEVorbisDecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWaterCannonAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWaveDecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWeaponAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWeatherAudioEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AEWMADecoder.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AudioEngine.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AudioEngineInit_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Audio\AudioFileQT.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Audio\audiozones.cpp" />
+    <ClCompile Include="..\..\src\Game\Bugstar\BugstarInterface.cpp" />
+    <ClCompile Include="..\..\src\Game\Bugstar\BugstarPC.cpp" />
+    <ClCompile Include="..\..\src\Game\Buildings\Building.cpp" />
+    <!-- PLACEABLE_PCH_UNITS' (2 to 0 here): with Pad.h read after IplStore.h for its IL (FAKEMATCH #4829), the unit parses
+         Placeable.h itself past CVector2D(CVector)'s .pch offset, so CSimpleTransform::GetTranslate, CMatrix::GetTranslate,
+         CPlaceable::GetPosition and GetLodDistanceUnscaled come out as the original's (404380-4043b0); under the placeable
+         header CMatrix's always comes first (lk1, #4475) -->
+    <ClCompile Include="..\..\src\Game\Buildings\IplStore.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Clothes\clothes.cpp" />
+    <ClCompile Include="..\..\src\Game\Clothes\ClothesBuilder.cpp" />
+    <ClCompile Include="..\..\src\Game\Clothes\OctTree.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColAccel.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColBox.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColLine.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\Collision.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\CollisionPlugin.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColModel.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColPoint.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\ColSphere.cpp" />
+    <!-- precompiled.h's: 1 to 0, CColStore::GetSize after CColModel::GetLevel, with no change to the unit (ColStore.h
+         parsed by the unit puts it there too but changes its .bss: CColStore's statics reorder) -->
+    <ClCompile Include="..\..\src\Game\Collision\ColStore.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Collision\ColTriangle.cpp" />
+    <ClCompile Include="..\..\src\Game\Collision\TempColModels.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\autopilot.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\bridge.cpp" />
+    <!-- TLATE_PCH_UNITS' (precompiled.h's 3 to 2 under it): 2 to 1, CEntity::SetStatus (41bd60), with no change to the
+         unit (CTimer::GetTimeElapsedInMilliseconds left, Timer.h's own order) -->
+    <ClCompile Include="..\..\src\Game\Control\carai.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mtimer.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- 17 to 13 -->
+    <ClCompile Include="..\..\src\Game\Control\carctrl.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\cheat.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\conversations.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\curves.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\darkel.cpp" />
+    <!-- the one precompiled header's second approved exception (user, 2026-12-04, #4885), the evidence in
+         src/Game/precompiled_entryexits.h; precompiled.h's: 7 to 1, CPlaceable::SetHeading (43e0c0) left -->
+    <ClCompile Include="..\..\src\Game\Control\entryexits.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_entryexits.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_entryexits.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- precompiled.h's: 1 to 0, ClearEntryExitStack, with entryexits.h after PostEffects.h -->
+    <ClCompile Include="..\..\src\Game\Control\gamelogic.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\gangwars.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\garages.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\onsctime.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\pathfind.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\pedpath.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\phones.cpp" />
+    <!-- SHORT_PCH_UNITS' (precompiled.h's 2 to 1 under it): 1 to 0, Weapon.h's WeaponGroupSharesAmmo, with Weapon.h
+         included first: CPickup::IsPickUpCloseEnoughForObjects then waits for CPlaceable::GetPosition unless Placeable.h is
+         precompiled. Camera.h, and what needs it, can't be: pickups.obj has its unread MIN_HORIZONTAL_ACCEL's _$E (rule E1) -->
+    <ClCompile Include="..\..\src\Game\Control\pickups.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_placeable.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_placeable.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\record.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\remote.cpp" />
+    <!-- SHORT_PCH_UNITS' (precompiled.h's 4 to 3 under it, CEntryExitManager::GetEnterState, fpc): 3 to 0 once
+         AnimManagerData.h is Android's (#4475), with AnimBlendAssocGroup.h after player.h and AnimManager.h after
+         AnimBlendAssociation.h, the run order of CAnimBlendAssocGroup's, CAnimBlendAssociation's and CAnimManager's copies
+         (rw2, pay40) -->
+    <ClCompile Include="..\..\src\Game\Control\replay.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\restart.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\roadblocks.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\Route.cpp" />
+    <!-- SHORT_PCH_UNITS' (TLATE_PCH_UNITS' 10 to 8, then 8 to 5 under it with entryexits.h and shopping.h after
+         TaskCarAccessories.h): 2 to 1, EnableControlsScript, with no change to the unit (EmptyScriptFunction3's row left) -->
+    <ClCompile Include="..\..\src\Game\Control\script.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_script.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_script.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- SHORT_PCH_UNITS' (precompiled.h's 6 to 2 under it, with Streaming.h and shopping.h after TaskCarAccessories.h):
+         1 to 0, CQuaternion(float, float, float, float) ahead of CMatrix::Translate in the late copies (46ade0, 46ae00),
+         with no change to the unit (lc2, #4475) -->
+    <ClCompile Include="..\..\src\Game\Control\script10.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- 3 to 2 -->
+    <ClCompile Include="..\..\src\Game\Control\script11.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- SHORT_PCH_UNITS' (TLATE_PCH_UNITS' 5 to 3, then 3 to 1 with CutsceneMgr.h and tag.h after gangwars.h): 1 to 0,
+         DotProduct(CVector2D) ahead of Camera.h's copies (474540), with no change to the unit (lc2, #4475) -->
+    <ClCompile Include="..\..\src\Game\Control\script12.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\script13.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script2.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script3.cpp" />
+    <!-- 1 to 0 -->
+    <ClCompile Include="..\..\src\Game\Control\script4.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\script5.cpp" />
+    <!-- precompiled.h's: 1 to 0, SetProcessingCutscene, with CutsceneMgr.h ahead of credits.h -->
+    <ClCompile Include="..\..\src\Game\Control\script6.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- precompiled.h's: 1 to 0, SetUsesCollisionRecords, with CutsceneMgr.h next to Streaming.h, after Ped.h -->
+    <ClCompile Include="..\..\src\Game\Control\script7.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\script8.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\script9.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\scriptdebug.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\setpieces.cpp" />
+    <!-- precompiled.h's: 1 to 0, CShopping::GetPriceSectionName (49aa70), with no change to the unit (precompiled.h with
+         shopping.h ahead of Streaming.h gives the same; shopping.h parsed by the unit changes its .bss) -->
+    <ClCompile Include="..\..\src\Game\Control\shopping.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mtimer.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Control\stuntjump.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\stunts.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\tag.cpp" />
+    <ClCompile Include="..\..\src\Game\Control\trafficlights.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\accident.cpp" />
+    <!-- precompiled.h's: 8 to 1 (~CVehicleCamTweak left, Camera.h's own order), with World.h and Entity.h ahead of
+         Camera.h (FAKEMATCH #4424), Renderer.h after PedIntelligence.h and CutsceneMgr.h after PostEffects.h -->
+    <ClCompile Include="..\..\src\Game\Core\Camera.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\Clock.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\ControllerConfig.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Crime.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\cutscenecamera.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Debug.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Directory.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Dummy.cpp" />
+    <!-- precompiled.h's: 2 to 0, CTimer::GetTimeStepInSecondsNonClipped, then CRect::Add with Placeable.h and Rect.h
+         ahead of Entity.h (rw1 and pchE, #4475) -->
+    <ClCompile Include="..\..\src\Game\Core\Entity.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\EntryInfoList.cpp" />
+    <!-- 1 to 0 -->
+    <ClCompile Include="..\..\src\Game\Core\FileLoader.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- 2 to 0 -->
+    <ClCompile Include="..\..\src\Game\Core\FileLoader_overlay.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\FileMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Fire.cpp" />
+    <!-- the one exception to the one precompiled header (user, 2026-12-04, #4885): no order of precompiled.h fits
+         Camera's, record's and Game's precompiled copies at once (the cycle in src/Game/precompiled_game.h) -->
+    <ClCompile Include="..\..\src\Game\Core\Game.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_game.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_game.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\General.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Globals.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\inifile.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Init_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\KeyGen.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\LoadMonitor.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\localisation.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Main.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\MapStats.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\ModelIndices.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\obrstr.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Pad.cpp" />
+    <!-- 4 to 1 -->
+    <ClCompile Include="..\..\src\Game\Core\Physical.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\Placeable.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\player.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Pools.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Profile.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\ps2keyboard.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\PtrList.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\QuadTree.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Range2D.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Range3D.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\references.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Renderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Ropes.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Stats.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\SurfaceTable.cpp" />
+    <!-- precompiled.h's (2 to 2 under it, 1 under the empty header or none, with ReturnFloat after TimeCycle.h): 2 to 0,
+         CClock::GetGameClockSeconds and GetMinutesSinceMidnight after ReturnFloat (wpi, #3751) -->
+    <ClCompile Include="..\..\src\Game\Core\TimeCycle.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\Timer.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\user.cpp" />
+    <ClCompile Include="..\..\src\Game\Core\Wanted.cpp" />
+    <!-- precompiled.h's: 1 to 0, GetCutsceneObject, with CutsceneMgr.h after TaskAttack.h -->
+    <ClCompile Include="..\..\src\Game\Core\World.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Core\zones.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fx.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxEmitter.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxInterp.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxList.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxLoad.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxMem.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxPrim.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxSystem.cpp" />
+    <ClCompile Include="..\..\src\Game\Effects\fxUtils.cpp" />
+    <ClCompile Include="..\..\src\Game\Event\EventGroup.cpp" />
+    <!-- precompiled.h's: 1 to 0, IsRaining, with weather.h after TaskCollisionResponse.h -->
+    <ClCompile Include="..\..\src\Game\Event\Events.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Event\EventSources.cpp" />
+    <ClCompile Include="..\..\src\Game\EventHandler\EventHandler.cpp" />
+    <!-- precompiled.h's: 2 to 1, CRenderer::SetLodDistanceScale, with Renderer.h after EmptyFrontendFunction2
+         (CMousePointerStateHelper() left) -->
+    <ClCompile Include="..\..\src\Game\FrontEnd\Frontend.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\FrontEnd\Frontend_PC.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\hud.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\hud_colour.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\loadingscreen.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\Menus.cpp" />
+    <ClCompile Include="..\..\src\Game\FrontEnd\MenuSystem.cpp" />
+    <!-- .rdata: the header-constant block after RadarBlipSpriteFilenames' strings (86695c), with specialfx.h at
+         Android's place; .bss the same, copies 1 to 1, and #4361's Pad.h line goes (rdx) -->
+    <ClCompile Include="..\..\src\Game\FrontEnd\Radar.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Interiors\FurnitureManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\Interior.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorBedroom.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorInit_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorKitchen.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorLounge.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorOffice.cpp" />
+    <ClCompile Include="..\..\src\Game\Interiors\InteriorShop.cpp" />
+    <ClCompile Include="..\..\src\Game\IOP\cdstream\eecdstream_osw.cpp" />
+    <ClCompile Include="..\..\src\Game\jpeg\jpeg.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\EulerAng.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Maths.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Matrix.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Quaternion.cpp" />
+    <ClCompile Include="..\..\src\Game\Maths\Vector.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\AtomicModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\BaseModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\ClumpModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\LodAtomicModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\ModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\ModelInfoAccel.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\PedModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\VehicleModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\ModelInfo\WeaponModelInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Network\NetMessages.cpp" />
+    <ClCompile Include="..\..\src\Game\Network\network.cpp" />
+    <ClCompile Include="..\..\src\Game\Network\NetworkPC.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\BreakObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\CutsceneObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\DummyObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\HandObject.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\Object.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\ObjectData.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\ProcObjects.cpp" />
+    <ClCompile Include="..\..\src\Game\Objects\Projectile.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\CivilianPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\CopPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\DummyPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\EmergencyPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\Gangs.cpp" />
+    <!-- precompiled.h's: 1 to 0, CVector2D::operator+= (5de710) ahead of ColModel.h's and Entity.h's copies, with no
+         change to the unit (the mfirst header gives the same; lc2, #4475) -->
+    <ClCompile Include="..\..\src\Game\Peds\Ped.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Peds\PedAI.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedAttractor.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedComments.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedFight.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedGeometryAnalyser.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedGroup.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedIK.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedIntelligence.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\pedplacement.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedRoutes.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedTaskRecord.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PedType.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PlayerPed.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\PopCycle.cpp" />
+    <ClCompile Include="..\..\src\Game\Peds\Population.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\CarFXRenderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\CustomBuildingRenderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomBuildingDNPipeline.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomBuildingPipeline.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomCarEnvMapPipeline.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\MBR\CustomPipelinesCommon.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\PC_GrassRenderer.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\PC_PlantsMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Pipes\PC_PlantsMgr_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Ragdoll\BoneNode.cpp" />
+    <ClCompile Include="..\..\src\Game\Ragdoll\IKChain.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\2dEffect.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\birds.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\clouds.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\color.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Coronas.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\credits.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\credits_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\CustomCarPlateMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\CustomRoadsignMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Draw.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\fluff.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\font.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\glass.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\gridref.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\lightning.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Lines.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\mblur.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\occlusion.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\PlayerSkin.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\PointLights.cpp" />
+    <!-- precompiled.h's: 1 to 0, CSpecialFX::TriggerCameraFlash, with specialfx.h after TimeCycle.h -->
+    <ClCompile Include="..\..\src\Game\Renderer\PostEffects.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Renderer\RealTimeShadow.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\rubbish.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\Shadows.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\skidmarks.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\specialfx.cpp" />
+    <!-- 1 to 0, with its two FAKEMATCH (#4358) moves: AddTrilistIndices at its head (spr) -->
+    <ClCompile Include="..\..\src\Game\Renderer\Sprite.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Renderer\sprite2d.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\StencilShadows.cpp" />
+    <!-- precompiled.h's: 36 to 12 (one-unit compiles), with EmptyStreamingFunction0 (was nullsub_212) at the head of the
+         unit and Pools.h ahead of EmptyStreamingFunction1; without Renderer.h and CutsceneMgr.h, which the unit parses
+         after EmptyStreamingFunction3: 10 to 6 (CRenderer's three and IsCutsceneProcessing, #4475); with zones.h after
+         Streaming.h and the unit's CutsceneObject.h and Object.h lines after zones.h's: 6 to 5 (GetLevelPlayerIsIn); with
+         AnimManager.h, PC_PlantsMgr.h and player.h right after Timer.h and the unit's carctrl.h line ahead of Entity.h's:
+         5 to 4 (GetAnimationBlock) -->
+    <ClCompile Include="..\..\src\Game\Renderer\streaming.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_streaming.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_streaming.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Renderer\watercannon.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\weather.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\windmodifiers.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\worldscan.cpp" />
+    <ClCompile Include="..\..\src\Game\Renderer\zonecull.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\ClumpLoad.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\d3d9raster.c">
+      <ForcedIncludeFiles Condition="'$(Configuration)'=='Normal'"></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\RwStuff\d3d9texdic.c">
+      <ForcedIncludeFiles Condition="'$(Configuration)'=='Normal'"></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\RwStuff\handy.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\lights.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\MemoryMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\NodeNamePlugin.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\PipelinePlugin.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\RwCam.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\TexturePool.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\TxdLoad.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\TxdStore.cpp" />
+    <ClCompile Include="..\..\src\Game\RwStuff\VisibilityPlugins.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\GenericGameStorage.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\GenericGameStorage_overlap.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\PCSave.cpp" />
+    <ClCompile Include="..\..\src\Game\SaveLoad\savegame_overlay.cpp" />
+    <ClCompile Include="..\..\src\Game\skeleton\skeleton.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\cover.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\PlayerRelationships.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\Task.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAllocator\formation.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAllocator\taskallocator.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAnims.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskAttack.cpp" />
+    <!-- 2 to 0 -->
+    <ClCompile Include="..\..\src\Game\Task\TaskBasic.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Task\TaskCar.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCarAccessories.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCarUtils.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCollisionResponse.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskCounter.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskEmergencyServices.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskFlee.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskGangs.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskGoTo.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskInterior.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskJumpFall.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskManager.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskPartner.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskPlayer.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskPolice.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskSecondary.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskSeekEntity.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskThreatResponse.cpp" />
+    <ClCompile Include="..\..\src\Game\Task\TaskTypes.cpp" />
+    <ClCompile Include="..\..\src\Game\Text\messages.cpp" />
+    <ClCompile Include="..\..\src\Game\Text\pager.cpp" />
+    <ClCompile Include="..\..\src\Game\Text\text.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Automobile.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Bike.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Bmx.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\boat.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\cargen.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\cranes.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\DamageMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\door.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Floater.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\handlingMgr.cpp" />
+    <!-- precompiled.h's: 1 to 0, CVehicle::SetMatrixForOrientation ahead of weather.h's IsSandStorm, with no change to
+         the unit (fpc, on 484baca04) -->
+    <ClCompile Include="..\..\src\Game\Vehicles\Heli.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\Vehicles\MonsterTruck.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Planes.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\QuadBike.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Trailer.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\train.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Transmission.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\Vehicle.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\VehicleAnimGroupData.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\WaterCreatures.cpp" />
+    <ClCompile Include="..\..\src\Game\Vehicles\WaterLevel.cpp" />
+    <ClCompile Include="..\..\src\Game\VU\CustomGrassPipe\PlantSurfPropMgr.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\BulletInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\Explosion.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\ProjectileInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\ShotInfo.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\Weapon.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\WeaponEffects.cpp" />
+    <ClCompile Include="..\..\src\Game\Weapons\WeaponInfo.cpp" />
+    <!-- the game's C++ precompiled header is made by compiling event.cpp /Yc with no name, through the #pragma hdrstop it
+         starts with, right after the forced include, and that compile is event.obj: it's the project's "Create Precompiled
+         Header" file, as a VS.NET 2002 project has one (maintainer, 2026-11-24, #3736). /Yc compiles the rest of the unit
+         without the precompiled header, which is what gives its .bss the original's order (GAME_ACCELERATION_CONST first,
+         c8cdb8 on: docs/decompiling.md#linking-with-link-70). The header it makes is the same as PCH_UNIT's, which still
+         makes the C one (a C file can't use C++'s). The compile writes it into a folder of its own (PCH_MADE), and
+         compile_creator moves it into build/pch -->
+    <ClCompile Include="..\..\src\Game\win\event.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="..\..\src\Game\win\osw.cpp" />
+    <ClCompile Include="..\..\src\Game\win\protCheck.cpp" />
+    <!-- Matching: C's precompiled header, Game/precompiled.h's text through the pragma (/Yc with no name,
+         as event.cpp's for C++): a C file can't use C++'s -->
+    <ClCompile Include="..\pch\precompiled_c.c">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_anim.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of ANIM_PCH_HEADER, a ninth precompiled header that holds SHORT_PCH_HEADER's
+         headers without Draw.h and matrix.h, with AnimBlendAssocGroup.h, List.h, Quaternion.h, AnimBlendHierarchy.h and
+         AnimBlendAssociation.h ahead of AnimManager.h, made and used as EMPTY_PCH_HEADER is (#3751, standing approval (2)):
+         AnimManager.obj's copy run is those headers' records in that order, and without Draw.h and matrix.h the unit's own
+         functions come after all of them (#4435). .bss the same. Numbers as SHORT_PCH_UNITS', on 94947346d. Journal:
+         docs/journal/2026-11-30-*-fpc-*, docs/journal/2026-12-02-*-incA-* -->
+    <ClCompile Include="..\pch\precompiled_anim.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_anim.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_empty.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of EMPTY_PCH_HEADER, a second precompiled header that holds no header, instead of
+         precompiled.h (user, 2026-11-28, #3751: "Accept, listed with evidence", the no-PCH exception extended). Each one's
+         copies come out nearer the original's order without precompiled.h's inline bodies, as with no /Yu, but its .bss needs
+         /Yu (pchx, pchy): under an empty /Yu it keeps the same bytes and the original's .bss order. The numbers are copies out
+         of order in the unit, main's .pch to the empty one, on d0254d5ce. Journals: docs/journal/2026-11-28-1925-wp1-*,
+         -2000-wp1-* -->
+    <ClCompile Include="..\pch\precompiled_empty.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_empty.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_entryexits.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of ENTRYEXITS_PCH_HEADER, a precompiled header of entryexits.cpp's own that holds
+         precompiled.h's headers without entryexits.h, ColStore.h and loadingscreen.h, with Vector2D.h ahead of matrix.h, made
+         and used as EMPTY_PCH_HEADER is (#4475, the user's go-ahead for measured .pch-list changes, 2026-12-01): the unit
+         parses Rect.h and entryexits.h itself, so their copies come ahead of Vector2D.h's, as the original's run has them
+         (43e020-43e110). .bss the same, with entryexits.cpp's definitions in libGTASA's order and five of them initialised
+         (rule BSS-Z there). The numbers are copies out of order (seq2), precompiled.h's to this one. Journal:
+         docs/journal/2026-12-01-*-ee-* -->
+    <ClCompile Include="..\pch\precompiled_entryexits.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_entryexits.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_maths.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of MATHS_PCH_HEADER, a third precompiled header that holds only the maths
+         headers, made and used as EMPTY_PCH_HEADER is (user, 2026-11-29, #3751: "Accept, listed with evidence"). The
+         original's copies of Maths.h's, Vector.h's, Vector2D.h's and matrix.h's inlines come where neither the empty header
+         nor precompiled.h puts them (wp6, cpo6). The numbers are copies out of order (seq2), the list each came from to this
+         one, on d488e073d. Journals: docs/journal/2026-11-29-0140-wp6-*, 2026-11-29-*-cpo6-maths-* -->
+    <ClCompile Include="..\pch\precompiled_maths.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_maths.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_mfirst.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of MFIRST_PCH_HEADER, a seventh precompiled header that holds SHORT_PCH_HEADER's
+         headers without Renderer.h, with math.h, Draw.h, Maths.h, Vector.h and ColStore.h first, made and used as
+         EMPTY_PCH_HEADER is (#3751, standing approval (2)). Camera.obj's run has math.h's, CDraw's, CMaths' and CVector's
+         copies ahead of Camera.h's own inlines, which only these headers first give; Renderer.h's and CutsceneMgr.h's copies
+         come at the include lines its copy run places. The eighth header's order (VTIMER_PCH_HEADER) costs Camera.cpp's
+         count-fragile Process_DW_* functions their bytes, and ColStore.cpp needs ColStore.h ahead of Timer.h, where the
+         eighth needs Timer.h right after Vector.h. .bss the same. Numbers as SHORT_PCH_UNITS', on 484baca04. Journal:
+         docs/journal/2026-11-30-*-fpc-* -->
+    <ClCompile Include="..\pch\precompiled_mfirst.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mfirst.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_mtimer.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of MTIMER_PCH_HEADER, an eleventh precompiled header that holds TLATE_PCH_HEADER's
+         headers with Timer.h right after matrix.h and shopping.h ahead of Streaming.h, made and used as EMPTY_PCH_HEADER is
+         (#4475, standing approval (2)): a precompiled inline's copy comes out where the unit's own IL passes the inline's
+         offset in the .pch (docs/symptoms/2026-11-25-1428-*), so CTimer's records ahead of the other headers' put carai.obj's
+         CEntity::SetStatus copy where the original's is, and shopping.h's ahead of Streaming.h's put shopping.obj's
+         CShopping::GetPriceSectionName copy ahead of CStreaming's, as the original's run has them. Changing the tlate header
+         itself instead costs AERadioTrackManager.obj a copy (0 to 1). .bss the same. The numbers are copies out of order
+         (seq2), the list each came from to this one, on 679c12c5f. Journal: docs/journal/2026-12-01-*-pchC-* -->
+    <ClCompile Include="..\pch\precompiled_mtimer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_mtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_placeable.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of PLACEABLE_PCH_HEADER, a fifth precompiled header that holds the maths headers
+         and Placeable.h, made and used as EMPTY_PCH_HEADER is (#3751, draft for the user's ruling). It was made for IplStore.cpp
+         (404380, 4043a0), which is back on MATHS_PCH_HEADER since #4829's Pad.h line; Collision.cpp and TimeCycle.cpp get
+         worse with Placeable.h in MATHS_PCH_HEADER (copies 1 to 4 and 0 to 1), so it can't be the maths header's.
+         Journals: docs/journal/2026-11-29-*-pcl-placeable-*, docs/journal/*-lk1-iplstore-* -->
+    <ClCompile Include="..\pch\precompiled_placeable.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_placeable.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_script.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of SCRIPT_PCH_HEADER, a precompiled header of script.cpp's own that holds
+         SHORT_PCH_HEADER's headers with Pad.h and Timer.h right after color.h, made and used as EMPTY_PCH_HEADER is (#4475, the
+         user's go-ahead for measured .pch-list changes, 2026-12-01): CPad::EnableControlsScript's copy then comes between
+         CCamera::ForceCinemaCam's and CTimer's, as the original's (4633a0). .bss the same. The numbers are copies out of order
+         (seq2), SHORT_PCH_UNITS' to this one. Journal: docs/journal/2026-12-01-*-pchR-* -->
+    <ClCompile Include="..\pch\precompiled_script.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_script.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_short.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of SHORT_PCH_HEADER, a sixth precompiled header that holds TLATE_PCH_HEADER's
+         headers without CutsceneMgr.h, weather.h, tag.h, entryexits.h, Streaming.h and shopping.h, made and used as
+         EMPTY_PCH_HEADER is (#3751, draft for the user's ruling). Their copies of those headers' inlines come where the
+         original's do only once the unit parses the headers itself, at the include lines its copy run places; .bss the same.
+         shopping.cpp's .bss isn't (CShopping's statics reorder), so it stays on precompiled.h, and changing the tlate header
+         itself breaks carai.cpp's 41da30 (its count), so the tlate header stays. The numbers are copies out of order (seq2),
+         the list each came from to this one, on 00c24c5bc. Journal: docs/journal/2026-11-30-*-fpa-* -->
+    <ClCompile Include="..\pch\precompiled_short.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_short.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_streaming.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of STREAMING_PCH_HEADER, a tenth precompiled header that holds precompiled.h's
+         headers but Renderer.h and CutsceneMgr.h, with zones.h and the maths headers, in the order of streaming.obj's head run
+         of copies (406c90-407410), made and used as EMPTY_PCH_HEADER is (#4475, standing approval (2)): a precompiled inline's
+         copy comes out where the unit's own IL passes the inline's offset in the .pch (docs/symptoms/2026-11-25-1428-*), so
+         the headers' order and the IL between them interleave the precompiled copies (math.h's, CMaths', CVector's, CTimer's,
+         CAnimManager's, CFileMgr's, CStreamingInfo's, CTheZones') with the ones of the headers the unit parses itself, as the
+         original's run does. Streaming.h stays precompiled, which streaming.cpp's .bss needs (pch2, #3258). .bss the same. The
+         numbers are copies out of order (seq2), precompiled.h's to this one. Journals: docs/journal/2026-11-30-*-lc3-*,
+         2026-12-01-*-pchS-*, 2026-12-01-*-cen13-* -->
+    <ClCompile Include="..\pch\precompiled_streaming.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_streaming.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_game.h's precompiled header (/Yc through the pragma), for Game.cpp only: the one
+         exception to the one precompiled header (user, 2026-12-04, #4885), the cycle in its header's comment -->
+    <ClCompile Include="..\pch\precompiled_game.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_game.h</ForcedIncludeFiles>
+    </ClCompile>
+    <!-- Matching: Game/precompiled_vtimer.h's precompiled header (/Yc through the pragma), for the units that name it.
+         the units compiled with /FI and /Yu of VTIMER_PCH_HEADER, an eighth precompiled header that holds SHORT_PCH_HEADER's
+         headers without FileMgr.h, Renderer.h, specialfx.h, ColStore.h and loadingscreen.h, with math.h, Draw.h, Maths.h and
+         Vector.h after Clock.h and then Vector2D.h and Timer.h, made and used as EMPTY_PCH_HEADER is (#3751, standing approval
+         (2)). Their copies of those five headers' inlines come where the original's do once the unit parses the header
+         itself, at the include line its copy run places (loadingscreen.h brought sprite2d.h and so Rect.h, whose CRect::Add
+         Entity.obj has between Placeable.h's and ColModel.h's copies), and Entity.obj's CTimer copy wants Timer.h's records
+         after Vector.h's and Vector2D.h's. .bss the same. Numbers as SHORT_PCH_UNITS', on 484baca04 (Entity's on 679c12c5f).
+         Journal: docs/journal/2026-11-30-*-fpc-*, docs/journal/2026-12-01-*-pche-* -->
+    <ClCompile Include="..\pch\precompiled_vtimer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'"></PrecompiledHeaderFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">Game/precompiled_vtimer.h</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\src\Game\win\gta_sa.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendAssocGroup.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendAssociation.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendClumpData.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendHierarchy.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendKeyFrame.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendNode.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimBlendSequence.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimManager.h" />
+    <ClInclude Include="..\..\src\Game\Animation\AnimManagerData.h" />
+    <ClInclude Include="..\..\src\Game\Animation\CutsceneMgr.h" />
+    <ClInclude Include="..\..\src\Game\Animation\List.h" />
+    <ClInclude Include="..\..\src\Game\Animation\MemoryHeap.h" />
+    <ClInclude Include="..\..\src\Game\Animation\RpAnimBlend.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAmbienceTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioChannel.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioEnvironment.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioHardware.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEAudioUtility.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEBankLoader.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEBasicDefinitions.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AECollisionAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AECutsceneTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEDataStream.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEDoorAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEExplosionAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEFireAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEFrontendAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEGlobalWeaponAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEMP3BankLoader.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedSpeechAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedSpeechAudioEntityData.inl" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPedWeaponAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEPoliceScannerAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AERadioTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEScriptAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AESmoothFadeThread.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AESoundManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStaticChannel.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamingChannel.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamingDecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamThread.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEStreamTransformer.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AETrackLoader.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AETwinLoopSoundManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEUserRadioTrackManager.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEVehicleAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEVorbisDecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWaterCannonAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWaveDecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWeaponAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWeatherAudioEntity.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AEWMADecoder.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioCollisionTypes.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioEngine.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioFileQT.h" />
+    <ClInclude Include="..\..\src\Game\Audio\AudioTracks.h" />
+    <ClInclude Include="..\..\src\Game\Audio\audiozones.h" />
+    <ClInclude Include="..\..\src\Game\Audio\IOPAudioRPC.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\EmgSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GameAudioEvents.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GenSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GfdSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GlobalSpeechContexts.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\GngSpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\ModelToVoice.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\Pain.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\PlySpeech.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\SoundBanks.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\SoundBankSlots.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\Sounds.h" />
+    <ClInclude Include="..\..\src\Game\Audio\PC\SpeechContexts.h" />
+    <ClInclude Include="..\..\src\Game\Audio\RadioLookup.h" />
+    <ClInclude Include="..\..\src\Game\Audio\RadioStations.h" />
+    <ClInclude Include="..\..\src\Game\Audio\ScriptAudioEvents.h" />
+    <ClInclude Include="..\..\src\Game\Bugstar\BugstarInterface.h" />
+    <ClInclude Include="..\..\src\Game\Bugstar\BugstarPC.h" />
+    <ClInclude Include="..\..\src\Game\Buildings\Building.h" />
+    <ClInclude Include="..\..\src\Game\Buildings\IplStore.h" />
+    <ClInclude Include="..\..\src\Game\Clothes\clothes.h" />
+    <ClInclude Include="..\..\src\Game\Clothes\ClothesBuilder.h" />
+    <ClInclude Include="..\..\src\Game\Clothes\OctTree.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColAccel.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColBox.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColData.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColLine.h" />
+    <ClInclude Include="..\..\src\Game\Collision\Collision.h" />
+    <ClInclude Include="..\..\src\Game\Collision\CollisionPlugin.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColModel.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColPoint.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColSphere.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColStore.h" />
+    <ClInclude Include="..\..\src\Game\Collision\ColTriangle.h" />
+    <ClInclude Include="..\..\src\Game\Collision\CompressedFloat.h" />
+    <ClInclude Include="..\..\src\Game\Collision\StoredCollPoly.h" />
+    <ClInclude Include="..\..\src\Game\Collision\TempColModels.h" />
+    <ClInclude Include="..\..\src\Game\Control\autopilot.h" />
+    <ClInclude Include="..\..\src\Game\Control\bridge.h" />
+    <ClInclude Include="..\..\src\Game\Control\carai.h" />
+    <ClInclude Include="..\..\src\Game\Control\carctrl.h" />
+    <ClInclude Include="..\..\src\Game\Control\cheat.h" />
+    <ClInclude Include="..\..\src\Game\Control\CheatKeys.h" />
+    <ClInclude Include="..\..\src\Game\Control\commands.h" />
+    <ClInclude Include="..\..\src\Game\Control\conversations.h" />
+    <ClInclude Include="..\..\src\Game\Control\curves.h" />
+    <ClInclude Include="..\..\src\Game\Control\darkel.h" />
+    <ClInclude Include="..\..\src\Game\Control\entryexits.h" />
+    <ClInclude Include="..\..\src\Game\Control\gamelogic.h" />
+    <ClInclude Include="..\..\src\Game\Control\gangwars.h" />
+    <ClInclude Include="..\..\src\Game\Control\garages.h" />
+    <ClInclude Include="..\..\src\Game\Control\onsctime.h" />
+    <ClInclude Include="..\..\src\Game\Control\pathfind.h" />
+    <ClInclude Include="..\..\src\Game\Control\pedpath.h" />
+    <ClInclude Include="..\..\src\Game\Control\phones.h" />
+    <ClInclude Include="..\..\src\Game\Control\pickups.h" />
+    <ClInclude Include="..\..\src\Game\Control\record.h" />
+    <ClInclude Include="..\..\src\Game\Control\remote.h" />
+    <ClInclude Include="..\..\src\Game\Control\replay.h" />
+    <ClInclude Include="..\..\src\Game\Control\restart.h" />
+    <ClInclude Include="..\..\src\Game\Control\roadblocks.h" />
+    <ClInclude Include="..\..\src\Game\Control\Route.h" />
+    <ClInclude Include="..\..\src\Game\Control\script.h" />
+    <ClInclude Include="..\..\src\Game\Control\setpieces.h" />
+    <ClInclude Include="..\..\src\Game\Control\shopping.h" />
+    <ClInclude Include="..\..\src\Game\Control\stuntjump.h" />
+    <ClInclude Include="..\..\src\Game\Control\tag.h" />
+    <ClInclude Include="..\..\src\Game\Control\trafficlights.h" />
+    <ClInclude Include="..\..\src\Game\Core\Accident.h" />
+    <ClInclude Include="..\..\src\Game\Core\Arch64Serialize.h" />
+    <ClInclude Include="..\..\src\Game\Core\Camera.h" />
+    <ClInclude Include="..\..\src\Game\Core\Clock.h" />
+    <ClInclude Include="..\..\src\Game\Core\controllerconfig.h" />
+    <ClInclude Include="..\..\src\Game\Core\Crime.h" />
+    <ClInclude Include="..\..\src\Game\Core\Debug.h" />
+    <ClInclude Include="..\..\src\Game\Core\Directory.h" />
+    <ClInclude Include="..\..\src\Game\Core\dma.h" />
+    <ClInclude Include="..\..\src\Game\Core\Dummy.h" />
+    <ClInclude Include="..\..\src\Game\Core\Entity.h" />
+    <ClInclude Include="..\..\src\Game\Core\EntryInfoList.h" />
+    <ClInclude Include="..\..\src\Game\Core\EntryInfoNode.h" />
+    <ClInclude Include="..\..\src\Game\Core\FileLoader.h" />
+    <ClInclude Include="..\..\src\Game\Core\FileMgr.h" />
+    <ClInclude Include="..\..\src\Game\Core\Fire.h" />
+    <ClInclude Include="..\..\src\Game\Core\Game.h" />
+    <ClInclude Include="..\..\src\Game\Core\General.h" />
+    <ClInclude Include="..\..\src\Game\Core\Globals.h" />
+    <ClInclude Include="..\..\src\Game\Core\inifile.h" />
+    <ClInclude Include="..\..\src\Game\Core\Init_overlay.h" />
+    <ClInclude Include="..\..\src\Game\Core\KeyGen.h" />
+    <ClInclude Include="..\..\src\Game\Core\LoadMonitor.h" />
+    <ClInclude Include="..\..\src\Game\Core\localisation.h" />
+    <ClInclude Include="..\..\src\Game\Core\Main.h" />
+    <ClInclude Include="..\..\src\Game\Core\ModelIds.h" />
+    <ClInclude Include="..\..\src\Game\Core\ModelIndices.h" />
+    <ClInclude Include="..\..\src\Game\Core\MovieTool.h" />
+    <ClInclude Include="..\..\src\Game\Core\obrstr.h" />
+    <ClInclude Include="..\..\src\Game\Core\Pad.h" />
+    <ClInclude Include="..\..\src\Game\Core\Physical.h" />
+    <ClInclude Include="..\..\src\Game\Core\Placeable.h" />
+    <ClInclude Include="..\..\src\Game\Core\player.h" />
+    <ClInclude Include="..\..\src\Game\Core\Pools.h" />
+    <ClInclude Include="..\..\src\Game\Core\Profile.h" />
+    <ClInclude Include="..\..\src\Game\Core\PS2Keyboard.h" />
+    <ClInclude Include="..\..\src\Game\Core\PtrList.h" />
+    <ClInclude Include="..\..\src\Game\Core\QuadTree.h" />
+    <ClInclude Include="..\..\src\Game\Core\Range2D.h" />
+    <ClInclude Include="..\..\src\Game\Core\Range3D.h" />
+    <ClInclude Include="..\..\src\Game\Core\references.h" />
+    <ClInclude Include="..\..\src\Game\Core\Renderer.h" />
+    <ClInclude Include="..\..\src\Game\Core\ropes.h" />
+    <ClInclude Include="..\..\src\Game\Core\Sector.h" />
+    <ClInclude Include="..\..\src\Game\Core\Stats.h" />
+    <ClInclude Include="..\..\src\Game\Core\StatsDisplayList.h" />
+    <ClInclude Include="..\..\src\Game\Core\SurfaceTable.h" />
+    <ClInclude Include="..\..\src\Game\Core\TimeCycle.h" />
+    <ClInclude Include="..\..\src\Game\Core\Timer.h" />
+    <ClInclude Include="..\..\src\Game\Core\user.h" />
+    <ClInclude Include="..\..\src\Game\Core\Wanted.h" />
+    <ClInclude Include="..\..\src\Game\Core\World.h" />
+    <ClInclude Include="..\..\src\Game\Core\zones.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fx.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxEmitter.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxInfo.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxInterp.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxList.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxManager.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxMem.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxPrim.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxSystem.h" />
+    <ClInclude Include="..\..\src\Game\Effects\fxUtils.h" />
+    <ClInclude Include="..\..\src\Game\Event\EventGroup.h" />
+    <ClInclude Include="..\..\src\Game\Event\Events.h" />
+    <ClInclude Include="..\..\src\Game\Event\EventSources.h" />
+    <ClInclude Include="..\..\src\Game\Event\EventTypes.h" />
+    <ClInclude Include="..\..\src\Game\EventHandler\EventHandler.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\Frontend.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\hud.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\hud_colour.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\loadingscreen.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\Menus.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\menusystem.h" />
+    <ClInclude Include="..\..\src\Game\FrontEnd\Radar.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\FurnitureManager.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\Interior.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\InteriorGroup.h" />
+    <ClInclude Include="..\..\src\Game\Interiors\InteriorManager.h" />
+    <ClInclude Include="..\..\src\Game\IOP\cdstream\CdStream.h" />
+    <ClInclude Include="..\..\src\Game\jpeg\jpeg.h" />
+    <ClInclude Include="..\..\src\Game\jpeg\jpeglib.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Maths.h" />
+    <ClInclude Include="..\..\src\Game\Maths\matrix.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Quaternion.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Rect.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Vector.h" />
+    <ClInclude Include="..\..\src\Game\Maths\Vector2D.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\AtomicModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\BaseModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\ClumpModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\LodAtomicModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\ModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\ModelInfoAccel.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\PedModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\TimeModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\VehicleModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\ModelInfo\WeaponModelInfo.h" />
+    <ClInclude Include="..\..\src\Game\Network\NetMessages.h" />
+    <ClInclude Include="..\..\src\Game\Network\NetworkPC.h" />
+    <ClInclude Include="..\..\src\Game\Objects\BreakObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\CutsceneObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\DummyObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\HandObject.h" />
+    <ClInclude Include="..\..\src\Game\Objects\Object.h" />
+    <ClInclude Include="..\..\src\Game\Objects\ObjectData.h" />
+    <ClInclude Include="..\..\src\Game\Objects\ProcObjects.h" />
+    <ClInclude Include="..\..\src\Game\Objects\Projectile.h" />
+    <ClInclude Include="..\..\src\Game\Peds\CivilianPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\copped.h" />
+    <ClInclude Include="..\..\src\Game\Peds\DummyPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\EmergencyPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\Gangs.h" />
+    <ClInclude Include="..\..\src\Game\Peds\Ped.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedAttractor.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedGeometryAnalyser.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedGroup.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedIK.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedIntelligence.h" />
+    <ClInclude Include="..\..\src\Game\Peds\pedplacement.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedTaskRecord.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PedType.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PlayerPed.h" />
+    <ClInclude Include="..\..\src\Game\Peds\PopCycle.h" />
+    <ClInclude Include="..\..\src\Game\Peds\population.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\CarFXRenderer.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\CustomBuildingRenderer.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomBuildingDNPipeline.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomBuildingPipeline.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomCarEnvMapPipeline.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\MBR\CustomPipelinesCommon.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\PC_GrassRenderer.h" />
+    <ClInclude Include="..\..\src\Game\Pipes\PC_PlantsMgr.h" />
+    <ClInclude Include="..\..\src\Game\precompiled.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_anim.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_empty.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_entryexits.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_game.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_maths.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_mfirst.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_mtimer.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_placeable.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_script.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_short.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_streaming.h" />
+    <ClInclude Include="..\..\src\Game\precompiled_vtimer.h" />
+    <ClInclude Include="..\..\src\Game\Ragdoll\BoneNode.h" />
+    <ClInclude Include="..\..\src\Game\Ragdoll\IKChain.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\2DEffect.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\birds.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\clouds.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\color.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Coronas.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\credits.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\CustomCarPlateMgr.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\CustomRoadsignMgr.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Draw.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\fluff.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\font.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\glass.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\gridref.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\HierarchyIds.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Lines.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\mblur.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\occlusion.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\PlayerSkin.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\pointlights.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\PostEffects.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\RealTimeShadow.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\rubbish.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Shadows.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\skidmarks.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\specialfx.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Sprite.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\sprite2d.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\StencilShadows.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\Streaming.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\watercannon.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\weather.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\windmodifiers.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\worldscan.h" />
+    <ClInclude Include="..\..\src\Game\Renderer\zonecull.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\ClumpLoad.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\handy.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\lights.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\MemoryMgr.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\NodeNamePlugin.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\PipelinePlugin.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\RwCam.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\setup.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\TexturePool.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\TxdLoad.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\TxdStore.h" />
+    <ClInclude Include="..\..\src\Game\RwStuff\VisibilityPlugins.h" />
+    <ClInclude Include="..\..\src\Game\SaveLoad\GenericGameStorage.h" />
+    <ClInclude Include="..\..\src\Game\SaveLoad\pcsave.h" />
+    <ClInclude Include="..\..\src\Game\SaveLoad\SaveStructures.h" />
+    <ClInclude Include="..\..\src\Game\skeleton\platform.h" />
+    <ClInclude Include="..\..\src\Game\skeleton\skeleton.h" />
+    <ClInclude Include="..\..\src\Game\Task\cover.h" />
+    <ClInclude Include="..\..\src\Game\Task\PlayerRelationships.h" />
+    <ClInclude Include="..\..\src\Game\Task\Task.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAllocator\formation.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAllocator\taskallocator.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAnims.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskAttack.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskBasic.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCar.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCarAccessories.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCarUtils.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskCollisionResponse.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskEmergencyServices.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskFlee.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskGangs.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskGoTo.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskInterior.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskJumpFall.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskManager.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskPartner.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskPlayer.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskPolice.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskSecondary.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskSeekEntity.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskThreatResponse.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskTimer.h" />
+    <ClInclude Include="..\..\src\Game\Task\TaskTypes.h" />
+    <ClInclude Include="..\..\src\Game\Templates\gtastack.h" />
+    <ClInclude Include="..\..\src\Game\Templates\LinkList.h" />
+    <ClInclude Include="..\..\src\Game\Templates\Pool.h" />
+    <ClInclude Include="..\..\src\Game\Templates\Store.h" />
+    <ClInclude Include="..\..\src\Game\Text\messages.h" />
+    <ClInclude Include="..\..\src\Game\Text\text.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Automobile.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Bike.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Bmx.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Boat.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\cargen.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\component.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\cranes.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\DamageMgr.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\door.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Floater.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\handlingMgr.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Heli.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\MonsterTruck.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Planes.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\QuadBike.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Trailer.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\train.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Transmission.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\Vehicle.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\VehicleAnimGroupData.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\WaterCreatures.h" />
+    <ClInclude Include="..\..\src\Game\Vehicles\WaterLevel.h" />
+    <ClInclude Include="..\..\src\Game\VU\CustomGrassPipe\PlantSurfPropMgr.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\BulletInfo.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\explosion.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\ProjectileInfo.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\ShotInfo.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\Weapon.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\WeaponEffects.h" />
+    <ClInclude Include="..\..\src\Game\Weapons\WeaponInfo.h" />
+    <ClInclude Include="..\..\src\Game\win\event.h" />
+    <ClInclude Include="..\..\src\Game\win\GameState.h" />
+    <ClInclude Include="..\..\src\Game\win\osw.h" />
+    <ClInclude Include="..\..\src\Game\win\protCheck.h" />
+    <ClInclude Include="..\..\src\Game\win\win.h" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <CopyFileToFolders Include="..\..\deps\openal-soft\build\bin\Win32\OpenAL32.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <CopyFileToFolders Include="..\..\deps\dxsdk-d3dx\build\native\release\bin\x64\D3DX9_43.dll" />
+    <CopyFileToFolders Include="..\..\deps\openal-soft\build\bin\Win64\OpenAL32.dll" />
+    <CopyFileToFolders Include="..\..\deps\ffmpeg-win64\build\bin\avformat-62.dll" />
+    <CopyFileToFolders Include="..\..\deps\ffmpeg-win64\build\bin\avcodec-62.dll" />
+    <CopyFileToFolders Include="..\..\deps\ffmpeg-win64\build\bin\avutil-60.dll" />
+    <CopyFileToFolders Include="..\..\deps\ffmpeg-win64\build\bin\swresample-6.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)'=='Normal'">
+    <ProjectReference Include="renderware.vcxproj">
+      <Project>{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}</Project>
+    </ProjectReference>
+    <ProjectReference Include="zlib.vcxproj">
+      <Project>{711C4ACF-2BE4-58F1-A996-365C6963D2E4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libpng.vcxproj">
+      <Project>{5168EB05-31C1-5424-B423-E844CE228361}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libogg.vcxproj">
+      <Project>{2582C929-CF38-5D2B-AC60-0D38B9F52FC0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libvorbis.vcxproj">
+      <Project>{F4FF70D5-D206-5DBB-A115-80AC4C97309B}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libjpeg.vcxproj">
+      <Project>{EA783AD6-D4F1-5636-8CF7-5270540A6600}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Matching: what's left of asm/, ML's (HASP4's code and the data at c9e000); Normal has neither -->
+    <MASM Include="..\..\asm\text\00401000_MD5Init.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="..\..\asm\text_ha\00c9e000_unk_c9e000.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\matching.targets" Condition="'$(Configuration)'=='Matching'" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

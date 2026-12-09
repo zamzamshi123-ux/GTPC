@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Normal|Win32">
+      <Configuration>Normal</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|x64">
+      <Configuration>Normal</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{42A30B68-6DE2-57B9-91CB-837E89364569}</ProjectGuid>
+    <RootNamespace>libjpeg</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\libjpeg\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2010\$(Platform)\libjpeg\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\thirdparty\prepared\jpeg-6b;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\thirdparty\prepared\jpeg-6b;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WINDOWS;NOASM;RWINT32FROMFLOAT;GTASA_PORT_NO_EAX;GTASA_PORT_NO_QUICKTIME;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <CompileAs>CompileAsCpp</CompileAs>
+      <AdditionalOptions>/J %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcapimin.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcapistd.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jccoefct.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jccolor.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcdctmgr.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jchuff.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcinit.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcmainct.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcmarker.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcmaster.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcomapi.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcparam.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcprepct.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jcsample.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jctrans.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdapimin.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdapistd.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdatadst.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdatasrc.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdcoefct.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdcolor.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jddctmgr.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdhuff.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdinput.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdmainct.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdmarker.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdmaster.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdpostct.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdsample.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jdtrans.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jerror.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jfdctflt.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jidctflt.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jmemmgr.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jmemnobs.c" />
+    <ClCompile Include="..\..\thirdparty\prepared\jpeg-6b\jutils.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jchuff.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jconfig.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jdct.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jdhuff.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jerror.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jinclude.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jmemsys.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jmorecfg.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jpegint.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jpeglib.h" />
+    <ClInclude Include="..\..\thirdparty\prepared\jpeg-6b\jversion.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

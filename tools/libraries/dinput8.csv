@@ -1,0 +1,3 @@
+address,label,member,section,symbol,size,fill
+817530,DIMouseDataObjectFormat,obj\i386\dilib5.obj,4,_c_rgodfDIMouse2,176,cc
+8175e0,loc_8175e0,obj\i386\dilib4.obj,4,_c_rgodfDIJoy2,2624,cc

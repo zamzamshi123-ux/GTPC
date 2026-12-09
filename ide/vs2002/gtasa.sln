@@ -1,0 +1,49 @@
+Microsoft Visual Studio Solution File, Format Version 7.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gtasa", "gtasa.vcproj", "{C513C995-6990-5A84-BD28-BF5968AF8A5B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "game", "game.vcproj", "{24080AED-AE6E-54AB-A8EB-3BEFDBEFA16F}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libjpeg", "libjpeg.vcproj", "{FDF53BAD-77A0-593B-88BE-8F9AE3ED782D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "renderware", "renderware.vcproj", "{7815E9D0-B8B1-51A1-BA3E-B46D0F3FD90C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "postlink", "postlink.vcproj", "{1750396F-6CF1-57E4-BF74-3F72487195C9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "capstone", "capstone.vcproj", "{9ABB4F28-0C4B-5550-B9D6-8754543831B4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "securom", "securom.vcproj", "{2E6BB6CD-A5A3-5024-B65F-C7F06F8FCEF7}"
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		ConfigName.0 = Matching
+	EndGlobalSection
+	GlobalSection(ProjectDependencies) = postSolution
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.0 = {24080AED-AE6E-54AB-A8EB-3BEFDBEFA16F}
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.1 = {FDF53BAD-77A0-593B-88BE-8F9AE3ED782D}
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.2 = {7815E9D0-B8B1-51A1-BA3E-B46D0F3FD90C}
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.3 = {1750396F-6CF1-57E4-BF74-3F72487195C9}
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.4 = {9ABB4F28-0C4B-5550-B9D6-8754543831B4}
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.5 = {2E6BB6CD-A5A3-5024-B65F-C7F06F8FCEF7}
+		{2E6BB6CD-A5A3-5024-B65F-C7F06F8FCEF7}.0 = {9ABB4F28-0C4B-5550-B9D6-8754543831B4}
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.Matching.ActiveCfg = Matching|Win32
+		{C513C995-6990-5A84-BD28-BF5968AF8A5B}.Matching.Build.0 = Matching|Win32
+		{24080AED-AE6E-54AB-A8EB-3BEFDBEFA16F}.Matching.ActiveCfg = Matching|Win32
+		{24080AED-AE6E-54AB-A8EB-3BEFDBEFA16F}.Matching.Build.0 = Matching|Win32
+		{FDF53BAD-77A0-593B-88BE-8F9AE3ED782D}.Matching.ActiveCfg = Matching|Win32
+		{FDF53BAD-77A0-593B-88BE-8F9AE3ED782D}.Matching.Build.0 = Matching|Win32
+		{7815E9D0-B8B1-51A1-BA3E-B46D0F3FD90C}.Matching.ActiveCfg = Matching|Win32
+		{7815E9D0-B8B1-51A1-BA3E-B46D0F3FD90C}.Matching.Build.0 = Matching|Win32
+		{1750396F-6CF1-57E4-BF74-3F72487195C9}.Matching.ActiveCfg = Matching|Win32
+		{1750396F-6CF1-57E4-BF74-3F72487195C9}.Matching.Build.0 = Matching|Win32
+		{9ABB4F28-0C4B-5550-B9D6-8754543831B4}.Matching.ActiveCfg = Matching|Win32
+		{9ABB4F28-0C4B-5550-B9D6-8754543831B4}.Matching.Build.0 = Matching|Win32
+		{2E6BB6CD-A5A3-5024-B65F-C7F06F8FCEF7}.Matching.ActiveCfg = Matching|Win32
+		{2E6BB6CD-A5A3-5024-B65F-C7F06F8FCEF7}.Matching.Build.0 = Matching|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

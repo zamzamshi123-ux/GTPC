@@ -1,0 +1,4 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rtbmp.lib
+"..\src\src_RenderWare_tool_bmp_rtbmp.obj"

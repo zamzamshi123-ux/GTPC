@@ -1,0 +1,4 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rtquat.lib
+"..\src\src_RenderWare_tool_quat_rtquat.obj"

@@ -1,0 +1,4 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rtdict.lib
+"..\src\src_RenderWare_tool_dict_rtdict.obj"

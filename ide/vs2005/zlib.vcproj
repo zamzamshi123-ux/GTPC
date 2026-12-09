@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="8.00"
+	Name="zlib"
+	ProjectGUID="{A3995955-4BFB-5A33-AA78-A5A6B2856798}"
+	RootNamespace="zlib"
+	Keyword="Win32Proj"
+	>
+	<Platforms>
+		<Platform
+			Name="Win32"
+		/>
+	</Platforms>
+	<ToolFiles>
+	</ToolFiles>
+	<Configurations>
+		<Configuration
+			Name="Matching|Win32"
+			OutputDirectory="$(ProjectDir)..\..\build"
+			IntermediateDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(ConfigurationName)\zlib"
+			ConfigurationType="10"
+			>
+			<Tool
+				Name="VCPreBuildEventTool"
+				Description="the folders of its outputs"
+				CommandLine="if not exist &quot;$(ProjectDir)..\..\build\link7\zlib&quot; mkdir &quot;$(ProjectDir)..\..\build\link7\zlib&quot;"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
+			<Tool
+				Name="VCPostBuildEventTool"
+			/>
+		</Configuration>
+		<Configuration
+			Name="Normal|Win32"
+			OutputDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(PlatformName)"
+			IntermediateDirectory="$(ProjectDir)..\..\build\ide\vs2005\$(PlatformName)\zlib"
+			ConfigurationType="4"
+			CharacterSet="0"
+			>
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				AdditionalIncludeDirectories="$(ProjectDir)..\..\thirdparty\zlib-1.1.3;$(VCInstallDir)include;$(VCInstallDir)PlatformSDK\include;$(ProjectDir)..\..\port\windows\vc8;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include"
+				IgnoreStandardIncludePath="true"
+				PreprocessorDefinitions="WIN32;_WINDOWS;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE"
+				RuntimeLibrary="0"
+				UsePrecompiledHeader="0"
+				WarningLevel="1"
+				DebugInformationFormat="3"
+			/>
+			<Tool
+				Name="VCLibrarianTool"
+			/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<Filter
+			Name="thirdparty"
+			>
+			<Filter
+				Name="zlib-1.1.3"
+				>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\adler32.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 adler32.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\adler32.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\adler32.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\crc32.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 crc32.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\crc32.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\crc32.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\deflate.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 deflate.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\deflate.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\deflate.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\deflate.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\infblock.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 infblock.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\infblock.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\infblock.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\infblock.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\infcodes.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 infcodes.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\infcodes.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\infcodes.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\infcodes.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\inffast.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 inffast.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\inffast.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\inffast.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\inffast.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\inffixed.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\inflate.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 inflate.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\inflate.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\inflate.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\inftrees.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 inftrees.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\inftrees.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\inftrees.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\inftrees.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\infutil.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 infutil.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\infutil.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\infutil.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\infutil.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\trees.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 trees.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\trees.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\trees.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\trees.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\zconf.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\zlib.h"
+					>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\zutil.c"
+					>
+					<FileConfiguration
+						Name="Matching|Win32"
+						>
+						<Tool
+							Name="VCCustomBuildTool"
+							Description="VC6 zutil.c"
+							CommandLine="cd /d &quot;$(ProjectDir)..\..&quot;&#x0D;&#x0A;set &quot;INCLUDE=$(ProjectDir)..\..\deps\vc7\INCLUDE;$(ProjectDir)..\..\deps\vc7\PLATFORMSDK\Include;$(ProjectDir)..\..\deps\dx90bsdk\sdk\Include&quot;&#x0D;&#x0A;deps\vc6\BIN\CL.EXE /nologo /c /O2 /Gy /GX /MT /G5 /Ob2 /Fobuild\link7\zlib\ thirdparty\zlib-1.1.3\zutil.c&#x0D;&#x0A;if errorlevel 1 exit 1"
+							Outputs="$(ProjectDir)..\..\build\link7\zlib\zutil.obj"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\..\thirdparty\zlib-1.1.3\zutil.h"
+					>
+				</File>
+			</Filter>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

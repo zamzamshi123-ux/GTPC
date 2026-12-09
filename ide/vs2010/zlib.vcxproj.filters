@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="thirdparty">
+      <UniqueIdentifier>{1741499D-CF2F-5B26-B48F-CE20A357E379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="thirdparty\zlib-1.1.3">
+      <UniqueIdentifier>{FDDE5878-AE21-5D46-BB6E-16DEB8A7726F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\adler32.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\crc32.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\deflate.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\infblock.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\infcodes.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\inffast.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\inflate.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\inftrees.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\infutil.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\trees.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\thirdparty\zlib-1.1.3\zutil.c">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\deflate.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\infblock.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\infcodes.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\inffast.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\inffixed.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\inftrees.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\infutil.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\trees.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\zconf.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\zlib.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\thirdparty\zlib-1.1.3\zutil.h">
+      <Filter>thirdparty\zlib-1.1.3</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

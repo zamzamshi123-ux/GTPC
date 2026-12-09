@@ -1,0 +1,4 @@
+/NOLOGO
+/MACHINE:X86
+/OUT:archives\rtslerp.lib
+"..\src\src_RenderWare_tool_slerp_rtslerp.obj"

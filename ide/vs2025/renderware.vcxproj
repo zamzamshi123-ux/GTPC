@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Normal|Win32">
+      <Configuration>Normal</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Normal|x64">
+      <Configuration>Normal</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F6F3FFE6-FFC1-5CF2-ABA2-1ECA19CE9108}</ProjectGuid>
+    <RootNamespace>renderware</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>NotSet</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!-- Matching: the compiler of this project's units (tools/project.py): vc7 is VS.NET 2002's cl 13,
+       vc6 VC6 SP5 with the Processor Pack, RenderWare's -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">
+    <MatchingToolchain>vc6</MatchingToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\renderware\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <OutDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\..\..\build\ide\vs2025\$(Platform)\renderware\</IntDir>
+    <IncludePath>$(IncludePath);$(MSBuildProjectDirectory)\..\..\deps\dx90bsdk\sdk\Include;$(MSBuildProjectDirectory)\..\..\deps\vc7\PLATFORMSDK\Include</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Matching|Win32'">
+    <!-- Matching: every unit's settings as tools/build.py, ide/matching.targets and the other IDEs' Matching
+         compile it (tools/project.py reads them): the switches the original's cl was given, the headers'
+         folders and the precompiled header, which a unit's own metadata may change -->
+    <ClCompile>
+      <AdditionalOptions>/O2 /Gy /GX /MT /G5 /Ob2</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\deps\oggvorbis-win32sdk-1.0.1\include</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;GTASA_PORT_AUDIO_OPENAL;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Normal|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory)\..\..\src;$(MSBuildProjectDirectory)\..\..\deps\rw36\RW36\Graphics\rwsdk\include\d3d9;$(MSBuildProjectDirectory)\..\..\thirdparty\libogg-1.3.6\include;$(MSBuildProjectDirectory)\..\..\thirdparty\libvorbis-1.3.7\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WINDOWS;NOASM;RWINT32FROMFLOAT;GTASA_PORT_AUDIO_OPENAL;GTASA_PORT_USERTRACKS_FFMPEG;NONMATCHING;GTA_PORT;GTA_FIXES;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>Level1</WarningLevel>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\RenderWare\driver\common\cpuext.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\common\palquant.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\common\ssematml.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d92drend.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9convrt.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9device.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9dxttex.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\D3D9lights.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\D3D9pipe.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9rendst.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9usage.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexbuffer.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexdeclaration.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexshader.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexshaderutils.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.c" />
+    <ClCompile Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9WorldSectorAllInOne.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\anisot\rpanisot.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\hanim\rphanim.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\hanim\stdkey.c">
+      <ObjectFileName>$(IntDir)hanim_stdkey.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\matfx\rpmatfx.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\bsplit.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9generic.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9instance.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9plain.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\ssematbl.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\d3d9\x86matbl.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\skin2\rpskin.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\linear.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\param.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\rpuvanim.c" />
+    <ClCompile Include="..\..\src\RenderWare\plugin\uvanim\stdkey.c">
+      <ObjectFileName>$(IntDir)uvanim_stdkey.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="..\..\src\RenderWare\src\babbox.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\babincam.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\babinfrm.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\babintex.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\bacamera.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\badevice.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\baframe.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\baimage.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\baimras.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\baraster.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\baresamp.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\basync.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\batextur.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\batypehf.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\os\win\osintf.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\baim3d.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\bapipe.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\d3d9\im3dpipe.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2altmdl.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2core.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2define.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2dep.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2heap.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2renderstate.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\pipe\p2\p2resort.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\babinary.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bacolor.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\baerr.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bafsys.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\balist.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bamatrix.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bamemory.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\baresour.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bastream.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\batkbin.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\batkreg.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\bavector.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\resmem.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\rwgrp.c" />
+    <ClCompile Include="..\..\src\RenderWare\src\plcore\rwstring.c" />
+    <ClCompile Include="..\..\src\RenderWare\tool\anim\rtanim.c" />
+    <ClCompile Include="..\..\src\RenderWare\tool\bmp\rtbmp.c" />
+    <ClCompile Include="..\..\src\RenderWare\tool\dict\rtdict.c" />
+    <ClCompile Include="..\..\src\RenderWare\tool\png\rtpng.c" />
+    <ClCompile Include="..\..\src\RenderWare\tool\quat\rtquat.c" />
+    <ClCompile Include="..\..\src\RenderWare\tool\slerp\rtslerp.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\babinwor.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\baclump.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\bageomet.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\balight.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\bamateri.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\bamatlst.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\bamesh.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\bameshop.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\basector.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\baworld.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\baworobj.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\pipe\p2\bapipew.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\pipe\p2\mbr\native.c" />
+    <ClCompile Include="..\..\src\RenderWare\world\pipe\p2\mbr\wrldpipe.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\RenderWare\driver\common\baprocfp.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\common\barwtyp.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\common\cpuext.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\common\portcpu.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\common\ssematml.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\common\x86matml.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\common\x86matvc.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d92drend.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9convrt.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9device.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\D3D9lights.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\D3D9pipe.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9raster.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9rendst.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9texdic.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9usage.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexbuffer.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\d3d9vertexshader.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9AtomicAllInOne.h" />
+    <ClInclude Include="..\..\src\RenderWare\driver\d3d9\nodeD3D9SubmitNoLight.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\matfx\d3d9\effectPipesD3D9.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\matfx\effectPipes.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\matfx\matfx.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\bsplit.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9generic.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9instance.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9pipesshared.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\skind3d9plain.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\ssematbl.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\d3d9\x86matbl.h" />
+    <ClInclude Include="..\..\src\RenderWare\plugin\skin2\skin.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\bacamera.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\baframe.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\baimage.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\baraster.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\batextur.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\os\win\osintf.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\baim3d.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\bapipe.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\d3d9\im3dpipe.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\p2core.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\p2define.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\pipe\p2\p2resort.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\babinary.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bacolor.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\badevice.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\baerr.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bafsys.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bamatrix.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bamemory.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\baresour.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bastream.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\batkreg.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\bavector.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\resmem.h" />
+    <ClInclude Include="..\..\src\RenderWare\src\plcore\rwgrp.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\anim\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\anim\rtanim.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\bmp\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\dict\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\png\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\quat\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\tool\slerp\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\babinwor.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\baclump.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\bageomet.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\balight.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\bamateri.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\basector.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\baworobj.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\bapipew.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\mbr\native.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\mbr\rpplugin.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\pipe\p2\mbr\wrldpipe.h" />
+    <ClInclude Include="..\..\src\RenderWare\world\rpplugin.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Matching: RenderWare's assembly, as the original's was (ML); Normal has its C forms (GTA_PORT) -->
+    <MASM Include="..\..\src\RenderWare\driver\common\baprocfp.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="..\..\src\RenderWare\driver\common\x86matml.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="..\..\src\RenderWare\driver\common\x86matvc.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)'=='Normal'">true</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

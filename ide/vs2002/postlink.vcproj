@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding = "Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.00"
+	Name="postlink"
+	ProjectGUID="{1750396F-6CF1-57E4-BF74-3F72487195C9}"
+	Keyword="Win32Proj">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Matching|Win32"
+			OutputDirectory="..\..\build\ide\vs2002\Matching"
+			IntermediateDirectory="..\..\build\ide\vs2002\Matching\postlink"
+			ConfigurationType="1">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				AdditionalIncludeDirectories="..\..\deps\vc7\INCLUDE"
+				IgnoreStandardIncludePath="TRUE"
+				RuntimeLibrary="4"
+				WarningLevel="4"
+				SuppressStartupBanner="TRUE"
+				DebugInformationFormat="0"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLinkerTool"
+				OutputFile="$(OutDir)/postlink.exe"
+				AdditionalLibraryDirectories="..\..\deps\vc7\LIB"
+				GenerateDebugInformation="FALSE"
+				SubSystem="1"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"/>
+		</Configuration>
+	</Configurations>
+	<Files>
+		<Filter
+			Name="postlink">
+			<File
+				RelativePath="..\..\tools\postlink\postlink.c">
+			</File>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

@@ -1,0 +1,124 @@
+# The gates of a pull request, on a GitHub-hosted runner, as one check: `gates` fails if any of them does, and is the
+# check branch protection requires. It needs no secrets: the toolchain is the public zip (.github/actions/toolchain),
+# so a pull request from a fork runs the same as one from a branch here. What's checked out is the pull request merged
+# into main, as that's what would land. It only reads main's object cache and never saves one, so nothing a pull
+# request builds reaches another run.
+#
+# A pull request that only changes docs/ skips the build, and `gates` still reports, as a success, so that the
+# required check is there for it too.
+name: verify
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash  # named, so that it runs with -o pipefail: a gate piped into tee still fails
+
+env:
+  NIX_BUILD_SHELL: bash  # else nix-shell fetches a whole nixpkgs channel for bashInteractive
+  GTASA_OBJ_CACHE: /tmp/gtasa-obj-cache
+
+jobs:
+  gates:
+    name: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2  # the merge commit and main, its first parent
+
+      # not a paths filter on the workflow: a skipped workflow reports nothing, and the required check would wait forever
+      - name: What the pull request changes
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+            changed=$(git diff --name-only HEAD^1 HEAD)
+          else
+            changed=everything
+          fi
+          if [ -n "$changed" ] && ! grep -qv '^docs/' <<< "$changed"; then
+            echo "only docs/ changes: nothing to build" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: ./.github/actions/toolchain
+        if: steps.changes.outputs.build == 'true'
+
+      - name: Build and compare
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 75
+        run: |
+          nix-shell nix/ci-shell.nix --run 'python3 tools/build.py' | tee "$RUNNER_TEMP/build.log"
+          grep -qx matches "$RUNNER_TEMP/build.log"
+
+      # the normal exe is LINK's own link and isn't checked (the user's ruling of 2026-12-02, #4822)
+      - name: The compact exe's sha256
+        if: steps.changes.outputs.build == 'true'
+        run: |
+          compact=$(cat link/gta_sa.sha256)
+          case "$compact" in 23343eaae1b8ec10*) ;; *) echo "::error::link/gta_sa.sha256 isn't the compact exe's"; exit 1;; esac
+          echo "$compact  build/gta_sa.exe" | sha256sum -c
+          echo "$compact  build/gta_sa_original.exe" | sha256sum -c
+
+      # the build's SecuROM pass is tools/securom/securom.c (C, capstone's C library): it has to be securom.py's byte
+      # for byte, the same exe and the same text for ML (#4822, the user's option 2 of 2026-12-03)
+      - name: The C SecuROM pass is securom.py's
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 10
+        run: nix-shell nix/ci-shell.nix --run 'python3 tools/securom.py --check-tool'
+
+      - name: Check the matched functions
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 20
+        run: nix-shell nix/ci-shell.nix --run 'python3 tools/try-func.py --all' | tail -1
+
+      - name: Link the non-matching build
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 30
+        run: nix-shell nix/ci-shell.nix --run 'python3 tools/build.py --nonmatching --link-only' | tail -3
+
+      # check-relocation.py reads the original's bytes from deps/compact/, which the public zip hasn't got (no game
+      # file is downloaded): the compact exe that has just matched its sha256 is that file
+      - name: Check the relocation
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 20
+        run: |
+          mkdir -p deps/compact
+          [ -f deps/compact/gta_sa_compact.exe ] || cp build/gta_sa_original.exe deps/compact/gta_sa_compact.exe
+          nix-shell nix/ci-shell.nix --run 'python3 tools/check-relocation.py'
+
+      - name: The IDE projects are up to date
+        if: steps.changes.outputs.build == 'true'
+        run: nix-shell nix/ci-shell.nix --run 'python3 tools/gen-ide.py --check'
+
+      - name: The build tools' checks
+        if: steps.changes.outputs.build == 'true'
+        run: nix-shell nix/ci-shell.nix --run 'python3 tools/check-build-tools.py'
+
+      # no count-fragile function's window, within two symbols either way, is narrower than main's
+      # (tools/count-windows.csv): a change that costs those units a symbol fails here
+      - name: Count windows
+        if: steps.changes.outputs.build == 'true'
+        timeout-minutes: 45
+        run: |
+          nix-shell nix/ci-shell.nix --run 'python3 tools/count-windows.py --shifts -2:2 --check tools/count-windows.csv' \
+            | tee "$RUNNER_TEMP/count-windows.txt"
+          { echo '```'; cat "$RUNNER_TEMP/count-windows.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summary
+        if: steps.changes.outputs.build == 'true'
+        run: nix-shell nix/ci-shell.nix --run 'python3 tools/report.py --summary' | tee -a "$GITHUB_STEP_SUMMARY"
